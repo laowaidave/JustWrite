@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JustWrite – a calm place to write your book</title>
-<meta name="description" content="JustWrite is a distraction-free writing app for authors. Books and chapters, versions, writing goals and print-ready exports. One payment of £29.99, no subscription.">
-<meta property="og:title" content="JustWrite – a calm place to write your book">
-<meta property="og:description" content="A distraction-free writing app for authors. One payment, no subscription.">
+<title>JustWrite – from first draft to published book, in one app</title>
+<meta name="description" content="Write your book and publish it in one app: a print-ready paperback for Amazon KDP and IngramSpark, and an ebook. £29.99 once, no subscription. Works offline. No AI.">
+<meta property="og:title" content="JustWrite – from first draft to published book, in one app">
+<meta property="og:description" content="Write your book and publish it in one app. £29.99 once, no subscription. Works offline. No AI.">
 <meta property="og:image" content="https://laowaidave.github.io/JustWrite/logo.png">
 <meta property="og:url" content="https://laowaidave.github.io/JustWrite/">
 <meta name="color-scheme" content="light dark">
@@ -74,6 +74,7 @@ nav .button { min-height: 38px; padding: 8px 16px; font-size: 15px; }
 .hero-text { text-align: center; max-width: 760px; margin: 0 auto; }
 .hero-text .actions { justify-content: center; }
 .lede { font-size: 20px; color: var(--muted); margin: 22px auto 0; max-width: 34em; }
+.lede strong { color: var(--ink); font-weight: 700; }
 
 /* Screenshots: the app's own windows, framed */
 .shot { display: block; margin: 0 auto; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
@@ -109,7 +110,19 @@ section { padding: 88px 0; }
 .feature p { margin: 0; color: var(--muted); font-size: 16px; }
 .feature .new { display: inline-block; vertical-align: middle; margin: -4px 0 0 8px; padding: 3px 9px; border-radius: 999px;
   background: var(--accent-soft); color: var(--accent); font: 700 12px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 56px 0 20px; }
+.group-head.first { margin-top: 0; }
+.group-head span { font: 700 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.group-head h3 { font-size: 26px; margin: 0; }
 
+/* The three promises, straight under the hero */
+.promises { padding: 0 0 72px; }
+.promise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.promise { background: var(--page); border: 1px solid var(--line); border-radius: 14px; padding: 28px 28px 26px; box-shadow: var(--shadow); }
+.promise svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 14px; }
+.promise h2 { font-size: 26px; margin: 0 0 8px; }
+.promise p { margin: 0; color: var(--muted); font-size: 16px; }
+.promise strong { color: var(--ink); }
 .quiet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
 .quiet h3 { font-size: 22px; margin-bottom: 6px; }
 .quiet p { margin: 0; color: var(--muted); font-size: 16px; }
@@ -175,6 +188,7 @@ footer { padding: 56px 0 64px; }
 @media (max-width: 900px) {
   .pricing { grid-template-columns: 1fr; }
   .features, .quiet { grid-template-columns: 1fr 1fr; }
+  .promise-grid { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 64px; }
   .hero .shot { margin-top: 40px; }
 }
@@ -214,9 +228,11 @@ footer { padding: 56px 0 64px; }
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
-        <h1>A calm place to write your book.</h1>
-        <p class="lede">JustWrite is a distraction-free writing app for authors. Your books and chapters, the versions you
-          try, your writing goals and print-ready exports, and nothing else in your way.</p>
+        <h1>From first draft to published book.</h1>
+        <p class="lede">Write, revise and publish your book in one app. JustWrite turns your manuscript into a print-ready
+          paperback for Amazon KDP and IngramSpark, and an ebook for the online stores, so there's no formatting software
+          to buy and no typesetter to pay. It <strong>works offline</strong>, you <strong>pay once</strong> (£29.99, no
+          subscription), and there's <strong>no AI</strong>: every word is yours.</p>
         <div class="actions">
           <a class="button primary" id="hero-mac" href="#download" hidden>Download for Mac</a>
           <a class="store-badge" id="hero-download" href="https://apps.microsoft.com/detail/9P7S8F6VGNXC?mode=direct">
@@ -227,12 +243,41 @@ footer { padding: 56px 0 64px; }
           </a>
           <a class="button" href="#price">Buy JustWrite · £29.99</a>
         </div>
-        <p class="small" id="hero-note">For Windows, from the Microsoft Store · 14-day free trial · one payment, no subscription</p>
+        <p class="small" id="hero-note">For Windows, from the Microsoft Store · 14-day free trial · works offline · pay once · no AI</p>
       </div>
       <a class="shot" href="screenshots/main.png">
         <img src="screenshots/main.png" width="1280" height="800"
-          alt="JustWrite with the sample book, The Legend of Sleepy Hollow, open: the chapters on the left with their word counts, the chapter on a page in the middle, and the daily writing goal filling up on the right">
+          alt="JustWrite with the sample book, The Legend of Sleepy Hollow, open: the chapters and characters on the left, the chapter on a page in the middle, and the daily writing goal filling up on the right">
       </a>
+    </div>
+  </section>
+
+  <section class="promises" aria-label="Three promises">
+    <div class="wrap promise-grid">
+      <div class="promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/>
+        </svg>
+        <h2>Works offline</h2>
+        <p>Write, edit, check your spelling and export a print-ready book on a plane, in a cabin or with the Wi-Fi off.
+          Your books live on <strong>your computer</strong>, not on someone's server, and there's no account to sign in to.</p>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>
+        </svg>
+        <h2>Pay once</h2>
+        <p><strong>£29.99, once.</strong> No subscription, no monthly fee, no price that creeps up every year. Every
+          JustWrite 2 update is included, and nothing stops working because a payment lapsed.</p>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/>
+        </svg>
+        <h2>No AI</h2>
+        <p>Every word is yours. JustWrite <strong>never writes, rewrites or suggests</strong> your sentences, never sends
+          your book anywhere, and nothing you write is used to train anything. Made by an independent developer, for writers.</p>
+      </div>
     </div>
   </section>
 
@@ -240,141 +285,127 @@ footer { padding: 56px 0 64px; }
     <div class="wrap">
       <div class="intro">
         <h2>Everything a book needs. Nothing it doesn't.</h2>
-        <p>JustWrite keeps the tools out of sight until you want them, so the page is all you see while you write.</p>
+        <p>From the first line to the finished paperback, JustWrite keeps its tools out of sight until you want
+          them, so it's just you and your story.</p>
       </div>
+
+      <div class="group-head first"><span>Write</span><h3>Words on the page, every day</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>Just the page</h3>
-          <p>A centred page with a comfortable line length. Light, Sepia and Dark themes, 20 book fonts, and Focus
-            mode hides everything but your words.</p>
+          <h3>Just you and the page <span class="new">New</span></h3>
+          <p>A calm, clean page and nothing else. Focus mode hides everything but your words, and nine themes, from
+            warm Sepia to true black, suit any time of day.</p>
         </div>
         <div class="feature">
-          <h3>Books and chapters</h3>
-          <p>Keep every book in one place, or bring one in from Word, LibreOffice, a PDF (even scanned pages) or an
-            ebook. Drag chapters into order, mark them Draft or Final, delete or label several at once, and see word
-            counts as you go.</p>
+          <h3>Ready when you are <span class="new">New</span></h3>
+          <p>Click, and you're writing. JustWrite opens in about a second, so the page is waiting the moment an
+            idea arrives.</p>
         </div>
         <div class="feature">
-          <h3>Versions</h3>
-          <p>Try a chapter another way without losing the first. Make a new version when you want one, switch
-            between them, and lock the ones you want to keep exactly as they are.</p>
+          <h3>Never stuck for a start</h3>
+          <p>420 story ideas in 16 genres, from fantasy and romance to thrillers, cosy stories and memoir, plus
+            opening lines to get the first words down.</p>
         </div>
         <div class="feature">
-          <h3>Writing goals</h3>
-          <p>Set a target in words or writing time, per day, week or month, and watch the gauge fill. Keep your
-            streak going and give each book a length to aim for.</p>
+          <h3>Goals that keep you going</h3>
+          <p>Set a daily target in words or minutes, keep your streak alive, and see the day your book will reach
+            its full length at the pace you're going.</p>
         </div>
         <div class="feature">
-          <h3>Spell check</h3>
-          <p>English (UK and US) built in and 14 more languages to download. Tell it to ignore your characters'
-            names in one book without adding them to every book.</p>
+          <h3>Spelling that knows your story</h3>
+          <p>Spell check in UK and US English, with 14 more languages to add. Tell it your characters' names once,
+            and it stops underlining them.</p>
         </div>
         <div class="feature">
-          <h3>Writing prompts</h3>
-          <p>Stuck for a start? The New Book window offers ideas to begin from: 165 original prompts in 11 genres.</p>
+          <h3>Never lose a word</h3>
+          <p>JustWrite saves as you type and can keep a backup every day. Delete a chapter by mistake? It's in the
+            Recycle Bin, not gone for good.</p>
         </div>
+      </div>
+
+      <div class="group-head"><span>Plan and revise</span><h3>Keep your story straight</h3></div>
+      <div class="features">
         <div class="feature">
-          <h3>Notes <span class="new">New</span></h3>
-          <p>Highlight some words, right-click and add a note: it waits in the notes bar beside the page. Click it
-            to go back to its words. Every chapter has its own notes, and they stay out of your exports.</p>
+          <h3>Your whole book at a glance</h3>
+          <p>Every book in one place. Drag chapters into order, mark them draft or finished, and watch your word
+            count grow.</p>
         </div>
         <div class="feature">
           <h3>Characters <span class="new">New</span></h3>
-          <p>A profile for everyone in your book, kept beside your chapters: portraits (as many as you like),
-            role, age, appearance, personality, background, goals and relationships.</p>
+          <p>A profile for everyone in your story, with as many portraits as you like, so eye colour, age and
+            backstory stay the same from chapter one to the last.</p>
         </div>
         <div class="feature">
-          <h3>Book series and box sets <span class="new">New</span></h3>
-          <p>Number the books in a series, and switch between them series by series, in order. Your ebooks tell
-            reading apps which series they belong to, and Book › Box Set makes one book of several.</p>
+          <h3>Notes beside the page <span class="new">New</span></h3>
+          <p>Highlight a line and pin a note to it. Your notes wait beside the page, follow their words as you
+            edit, and never end up in the finished book.</p>
         </div>
         <div class="feature">
-          <h3>Footnotes <span class="new">New</span></h3>
-          <p>Add a footnote where you're writing; point at its number to read it. When you export, put the notes at
-            the foot of the page, the end of each chapter or the end of the book.</p>
+          <h3>Rewrite without fear</h3>
+          <p>Try a chapter another way and keep the original. Every version is saved, the changes are easy to see,
+            and you can lock the ones you love.</p>
         </div>
         <div class="feature">
-          <h3>Preview your book <span class="new">New</span></h3>
-          <p>See the pages before you export them: as the printed book opens, two pages side by side, or as an ebook
-            on an e-reader or a phone.</p>
+          <h3>Series and box sets <span class="new">New</span></h3>
+          <p>Writing a series? Keep the books in reading order, switch between them in a click, and bundle them
+            into a box set when you're ready.</p>
         </div>
         <div class="feature">
-          <h3>Coming from Scrivener? <span class="new">New</span></h3>
-          <p>Import a Scrivener project: its chapters and scenes in your binder's order, with synopses and notes as
-            chapter notes and each document's status as a label.</p>
+          <h3>Hear every voice</h3>
+          <p>Read your whole book on one page, or only its dialogue, or one character's lines, to check every
+            voice rings true.</p>
+        </div>
+      </div>
+
+      <div class="group-head"><span>Publish</span><h3>From manuscript to finished book</h3></div>
+      <div class="features">
+        <div class="feature">
+          <h3>See it before you publish <span class="new">New</span></h3>
+          <p>Leaf through your book as a printed paperback, or as an ebook on a phone or an e-reader, before you
+            send a single page anywhere.</p>
         </div>
         <div class="feature">
-          <h3>Paragraph styles <span class="new">New</span></h3>
-          <p>Block quotes, letters, poetry, signs and text messages in speech bubbles, the same on the page as in
-            your PDFs, print books, ebooks and Word files.</p>
+          <h3>Ready for print and ebook stores</h3>
+          <p>A paperback interior and wraparound cover built to pass Amazon KDP's and IngramSpark's checks, plus
+            an ebook, a PDF to share, or a Word file for your editor or agent.</p>
         </div>
         <div class="feature">
-          <h3>Writing insights <span class="new">New</span></h3>
-          <p>Your pace, when your book will reach its length, your words over time, and the hours and days you write
-            best. Read the whole book on one page, or only its dialogue.</p>
+          <h3>Looks professionally typeset</h3>
+          <p>Elegant drop caps, 20 book fonts (or your own), and your dedication, copyright and About the Author
+            pages, laid out like a traditionally published book.</p>
         </div>
         <div class="feature">
-          <h3>Drop caps and initials</h3>
-          <p>Open each chapter with a drop cap, or a decorated initial in one of four styles: Framed, Solid,
-            Flourish or Vine. In your PDFs, print books, ebooks and Word files.</p>
+          <h3>Letters, poems and footnotes <span class="new">New</span></h3>
+          <p>Set a letter, a poem or a text-message conversation apart from the story, and add footnotes that
+            number themselves. They look right in print and on screen.</p>
         </div>
         <div class="feature">
-          <h3>Your own fonts</h3>
-          <p>Import a font you've bought or downloaded (.ttf or .otf). JustWrite checks it can go into PDFs and
-            ebooks; then write in it, and it's built into every export.</p>
-        </div>
-        <div class="feature">
-          <h3>Passes the printer's checks</h3>
-          <p>Print files are PDF/X-1a, as IngramSpark asks and KDP accepts: grayscale or CMYK, solid black text,
-            pictures at 300 ppi, fonts built in. JustWrite says if a picture is too small to print sharply.</p>
-        </div>
-        <div class="feature">
-          <h3>Landscape pages</h3>
-          <p>Turn any chapter's pages sideways for a map, a family tree or a wide table. In a PDF or Word file they
-            become landscape; a print book keeps its page size and turns them, as printed books do.</p>
-        </div>
-        <div class="feature">
-          <h3>Full-page pictures</h3>
-          <p>Give a picture a page of its own, as large as fits inside the margins, upright or landscape. Just
-            right for the map at the front of your book.</p>
-        </div>
-        <div class="feature">
-          <h3>Sections</h3>
-          <p>Add your own copyright page, dedication, foreword or About the Author page. Sections stay out of the
-            contents, needn't have a heading, and can come before the contents page.</p>
-        </div>
-        <div class="feature">
-          <h3>Ready for print</h3>
-          <p>Export to PDF, Word, EPUB, RTF and text. For KDP and IngramSpark, make a print interior at your trim
-            size and a full cover PDF sized for your page count.</p>
-        </div>
-        <div class="feature">
-          <h3>Pictures and covers</h3>
-          <p>Drop pictures into chapters, then resize or turn them. Add your cover and book details, and they go
-            into every export, with the blurb on the back of the printed cover.</p>
+          <h3>Maps, pictures and covers</h3>
+          <p>Drop pictures into your chapters, give a map a page of its own (sideways if it's wide), and add your
+            cover and the blurb for the back.</p>
         </div>
         <div class="feature">
           <h3>Advance reader copies</h3>
-          <p>Make a personal EPUB or PDF for each early reader. Every copy is invisibly marked, so if one turns up
-            where it shouldn't, JustWrite can tell you whose it was.</p>
+          <p>Send early readers a personal copy of your book. Each one carries several hidden marks, so if it's ever
+            shared, you'll know whose it was, even if someone strips some of them out.</p>
         </div>
       </div>
 
       <div class="quiet">
         <div>
-          <h3>Saved as you type</h3>
-          <p>JustWrite saves all the time, and a crash can't leave a half-written chapter. Deleted chapters go to the
-            Recycle Bin, not into thin air.</p>
+          <h3>Bring your book with you</h3>
+          <p>Already writing? Bring your manuscript in from Scrivener or Word, or even a PDF or scanned pages, and
+            pick up where you left off.</p>
+        </div>
+        <div>
+          <h3>Shown round on day one</h3>
+          <p>A short tour shows you round the first time you open JustWrite, and a finished sample book lets you
+            try everything before you start your own.</p>
         </div>
         <div>
           <h3>Your books stay yours</h3>
-          <p>Books are ordinary files on your computer. Keep them where you like, even in Dropbox or OneDrive.
-            No account needed to write.</p>
-        </div>
-        <div>
-          <h3>Updates included</h3>
-          <p>The Microsoft Store keeps JustWrite up to date. A JustWrite 2 licence covers every 2.x update, at no extra
-            cost.</p>
+          <p>Your books are saved on your own computer, where you can keep them anywhere, even in Dropbox or
+            OneDrive. No account, no cloud to sign in to.</p>
         </div>
       </div>
     </div>
@@ -388,7 +419,7 @@ footer { padding: 56px 0 64px; }
       </div>
       <div class="tabs" role="tablist" aria-label="Screenshots">
         <button class="tab" role="tab" id="tab-focus" aria-controls="shot-focus">Focus mode</button>
-        <button class="tab" role="tab" id="tab-dark" aria-controls="shot-dark">Dark theme</button>
+        <button class="tab" role="tab" id="tab-dark" aria-controls="shot-dark">Themes</button>
         <button class="tab" role="tab" id="tab-versions" aria-controls="shot-versions">Versions</button>
         <button class="tab" role="tab" id="tab-goals" aria-controls="shot-goals">Writing goals</button>
         <button class="tab" role="tab" id="tab-export" aria-controls="shot-export">Export</button>
@@ -404,7 +435,7 @@ footer { padding: 56px 0 64px; }
         </a>
       </figure>
       <figure class="panel" id="shot-dark" role="tabpanel" aria-labelledby="tab-dark">
-        <figcaption><h3>Light, Sepia or Dark</h3><p>Write in the colours that suit you, with pictures right in the chapter.</p></figcaption>
+        <figcaption><h3>Nine themes</h3><p>Light, Sepia, Sage, Mist, Rose, High Contrast, Dark, Midnight or Ink: write in the colours that suit you, with pictures right in the chapter.</p></figcaption>
         <a class="shot" href="screenshots/dark.jpg" style="max-width: 1080px">
           <img src="screenshots/dark.jpg" width="1280" height="800" loading="lazy" decoding="async"
             alt="The Dark theme, with an illustration of the Headless Horseman in the middle of a chapter">
@@ -427,10 +458,10 @@ footer { padding: 56px 0 64px; }
         </a>
       </figure>
       <figure class="panel" id="shot-export" role="tabpanel" aria-labelledby="tab-export">
-        <figcaption><h3>Export</h3><p>PDF to read or share, a print book for KDP and IngramSpark, Word, EPUB, RTF or
-          plain text, with your cover, title page and contents.</p></figcaption>
+        <figcaption><h3>Export</h3><p>A paperback for KDP and IngramSpark, an ebook, a PDF to share or a Word file for
+          your editor, with your cover, title page and contents laid out for you.</p></figcaption>
         <a class="shot" href="screenshots/export.png" style="max-width: 796px">
-          <img src="screenshots/export.png" width="796" height="686" loading="lazy" decoding="async"
+          <img src="screenshots/export.png" width="796" height="732" loading="lazy" decoding="async"
             alt="Export your book: choices of PDF, print book, Word, EPUB, RTF and plain text, with title, author, cover, page size and font">
         </a>
       </figure>
@@ -443,7 +474,7 @@ footer { padding: 56px 0 64px; }
         </a>
       </figure>
       <figure class="panel" id="shot-prompt" role="tabpanel" aria-labelledby="tab-prompt">
-        <figcaption><h3>Writing prompts</h3><p>Stuck for an idea? A new book can start from one of 165 prompts, and
+        <figcaption><h3>Writing prompts</h3><p>Stuck for an idea? A new book can start from one of 420 prompts, and
           keep it above the page while you write.</p></figcaption>
         <a class="shot" href="screenshots/new-book.png" style="max-width: 632px">
           <img src="screenshots/new-book.png" width="632" height="368" loading="lazy" decoding="async"
@@ -457,7 +488,7 @@ footer { padding: 56px 0 64px; }
     <div class="wrap">
       <div class="intro">
         <h2>One payment. Every JustWrite 2 update.</h2>
-        <p>No subscription, no monthly fee. Buy it once and it's yours.</p>
+        <p>No subscription, no monthly fee, no AI add-on to pay for. Buy it once and it's yours.</p>
       </div>
       <div class="pricing">
         <div class="card main">
@@ -467,6 +498,7 @@ footer { padding: 56px 0 64px; }
             <li>Every JustWrite 2 update included</li>
             <li>For one person on Windows</li>
             <li>Move your licence when you change computers</li>
+            <li>Works offline: the licence only needs the internet once every 60 days</li>
             <li>Payment, VAT and your licence key handled by Polar</li>
           </ul>
           <div class="actions">
@@ -513,8 +545,8 @@ footer { padding: 56px 0 64px; }
         </div>
       </div>
       <!-- release:direct (written by java tools/Release.java manifest) -->
-      <p class="small direct">Or <a id="dl-direct" href="https://github.com/laowaidave/JustWrite/releases/download/v2.3.0/JustWrite-2.3.0-windows-x64-setup.exe">download
-        the Windows installer directly</a><span id="direct-detail"> (JustWrite 2.3.0, released 12 December 2026, 78 MB)</span>.</p>
+      <p class="small direct">Or <a id="dl-direct" href="https://github.com/laowaidave/JustWrite/releases/download/v2.3.1/JustWrite-2.3.1-windows-x64-setup.exe">download
+        the Windows installer directly</a><span id="direct-detail"> (JustWrite 2.3.1, released 18 December 2026, 92 MB)</span>.</p>
       <!-- /release:direct -->
       <div class="help">
         <div>
@@ -531,31 +563,42 @@ footer { padding: 56px 0 64px; }
         </div>
       </div>
       <!-- release:notes (written by java tools/Release.java manifest) -->
-      <div class="whats-new" id="whats-new" data-version="2.3.0">
-        <h3 id="whats-new-title">What's new in 2.3.0</h3>
-        <p class="small"><span id="whats-new-when">Released 12 December 2026</span> · <a id="whats-new-link" href="https://github.com/laowaidave/JustWrite/releases/tag/v2.3.0">JustWrite 2.3.0 on GitHub</a></p>
+      <div class="whats-new" id="whats-new" data-version="2.3.1">
+        <h3 id="whats-new-title">What's new in 2.3.1</h3>
+        <p class="small"><span id="whats-new-when">Released 18 December 2026</span> · <a id="whats-new-link" href="https://github.com/laowaidave/JustWrite/releases/tag/v2.3.1">JustWrite 2.3.1 on GitHub</a></p>
         <div id="notes">
-          <p>JustWrite 2.3.0 is a big one: footnotes, a preview of your finished book, notes and character profiles, box sets, and your Scrivener projects brought straight in.</p>
+          <p>JustWrite 2.3.1 is quicker, with six new themes, 255 new writing prompts, a short tour, character profiles in the sample book and harder-to-strip marks in advance reader copies.</p>
           <ul>
-            <li>Footnotes and endnotes: choose Format &gt; Insert Footnote (Ctrl+Alt+F, or Cmd+Option+F on a Mac) and type the note. Its number shows in the text; point at it to read the note, or click it to change it. When you export, choose whether the notes go at the foot of the page, at the end of each chapter or at the end of the book. Footnotes in Word, LibreOffice, RTF, Markdown and ebook files now come in when you import them, too.</li>
-            <li>Preview your book: Book &gt; Preview Book shows the pages just as your export will lay them out, one at a time or two side by side as a printed book opens, or an ebook on an e-reader's or a phone's screen. The Export window has a Preview button too.</li>
-            <li>Paragraph styles (Format &gt; Paragraph Style): make a paragraph a block quote, a letter or note, poetry or a song, a sign or inscription, or a text message sent or received, shown as a speech bubble. They look the same on the page and in every export, and Word files get real styles.</li>
-            <li>Import a Scrivener project: choose File &gt; Import a Manuscript, then the .scrivx file inside your project's .scriv folder. Its Draft comes in as parts and chapters in your binder's order, with scenes joined by scene breaks. Synopses and notes become chapter notes, and each document's status becomes a label.</li>
-            <li>Notes: select some words, right-click and choose Add Note (Ctrl+Shift+M, or Cmd+Shift+M on a Mac), then type your note in the notes bar on the right. The words are highlighted on the page; click the note to go back to them, and the note stays with its words as you write. Each chapter and section has its own notes. Show or hide the notes bar with the button at the top right or View &gt; Show Notes. Notes are never included in your exports.</li>
-            <li>Characters: keep a profile of everyone in your book, in a list under your chapters (click + or choose Book &gt; New Character). Give each character portraits (as many as you like: click, or drag pictures in), a role, age, appearance, personality, background, goals and relationships. Everything is saved as you type.</li>
-            <li>Book series: give a book its series and number in Book Details, and the book switcher (the arrow beside your book's title) shows each series as a submenu, with its books in order. Ebooks carry the series too, so reading apps can shelve the books together.</li>
-            <li>Box sets: Book &gt; Box Set… makes one book of several. Choose a series and its books are ticked in order; each book opens with its title and &quot;Book 2 of …&quot;, and the box set has its own title and cover. Preview it, then export it as you would any book.</li>
-            <li>Dialogue view (View &gt; Dialogue): fades the narration so you can read the dialogue on its own, or only one character's lines.</li>
-            <li>Read Whole Book (View menu): every chapter one after another on one page. Double-click or start typing anywhere to carry on writing there.</li>
-            <li>Writing insights (View &gt; Writing Insights): your pace, when your book will reach its target length, your words over time, and the hours and days you write best.</li>
-            <li>Go To (Chapter &gt; Go To, or Ctrl+G): type a few letters of a chapter's title, a character's name or a note, and press Enter to jump there.</li>
-            <li>Choose several chapters at once with Ctrl-click (Cmd-click on a Mac) or Shift-click, then press Delete, or right-click to delete or label them all together.</li>
-            <li>Safer saving: JustWrite now saves at least every 30 seconds, even while you type without stopping, and makes sure each save is safely on the disk. If daily backups are off, it offers to turn them on once you've written on a few days.</li>
-            <li>Fixed: in a print book, sections such as a dedication, foreword or afterword now start on a right-hand page, as chapters do. A copyright page still goes on the back of the title page. To let a chapter or section start on either page, untick Chapter &gt; Page Layout &gt; Start on a Right-Hand Page.</li>
-            <li>Also fixed: copying or searching the text of an exported PDF lost the joined letters (ff, fi, fl) and some spaces between words. Curly quotes and Greek, Cyrillic, Chinese or Japanese text in RTF files from Word, LibreOffice and Scrivener came in garbled. Word counts no longer count &quot;U.S.A.&quot;, &quot;3.5&quot;, &quot;1,000&quot; or accents typed separately as extra words. Find matches straight and curly quotes with each other.</li>
+            <li>Faster: JustWrite opens in about a second, around twice as fast as before, and moving between chapters is quicker too.</li>
+            <li>Six new themes: Sage, Mist, Rose, High Contrast, Midnight and Ink (true black, for OLED screens). Click the palette button at the top right to see all nine with a small picture of each, or use View &gt; Theme.</li>
+            <li>420 writing prompts in 16 genres, up from 165. New genres: myths and fairy tales retold, dystopia and climate, adventure, cosy stories, and first lines to start a book with.</li>
+            <li>A short tour: Help &gt; Take the Tour lights up each part of the window in turn and says what it's for, including the useful things tucked away in the menus. It also shows the first time JustWrite opens.</li>
+            <li>Your own genres: type a genre that isn't in the list in Book &gt; Book Details, such as Dark fantasy, and tick the box under it to add it to the list for all your books.</li>
+            <li>The sample book now has character profiles for Ichabod Crane, Katrina, Brom Bones and the rest, to show what a profile can hold. Click a name under the chapters to open one. If you already have the sample book, they're added the next time you open it (Help &gt; Open the Sample Book).</li>
+            <li>Advance reader copies are harder to strip: every copy is now marked in several more hidden ways, and any one of them is enough to tell you whose it was, even if someone removes the notice page, the footer and the file details, or copies the text out. Book &gt; Identify a Reader Copy lists every mark it finds, and tells you if a file has been put together from two readers' copies.</li>
+            <li>Fixes: a very long word or web address no longer hides the rest of its paragraph off the edge of the page. Footnotes in Word files written in Russian, Greek, Polish and other such languages come in correctly. Black prints as solid black in print books, and dark colours are no longer washed out. If your computer's clock is far ahead, JustWrite now says so, rather than treating your licence as unconfirmed. A character profile now shows all of a long answer when you open it, not only the first few lines.</li>
           </ul>
           <details>
             <summary>Earlier updates</summary>
+            <h4>New in 2.3.0</h4>
+            <ul>
+              <li>Footnotes and endnotes: choose Format &gt; Insert Footnote (Ctrl+Alt+F, or Cmd+Option+F on a Mac) and type the note. Its number shows in the text; point at it to read the note, or click it to change it. When you export, choose whether the notes go at the foot of the page, at the end of each chapter or at the end of the book. Footnotes in Word, LibreOffice, RTF, Markdown and ebook files now come in when you import them, too.</li>
+              <li>Preview your book: Book &gt; Preview Book shows the pages just as your export will lay them out, one at a time or two side by side as a printed book opens, or an ebook on an e-reader's or a phone's screen. The Export window has a Preview button too.</li>
+              <li>Paragraph styles (Format &gt; Paragraph Style): make a paragraph a block quote, a letter or note, poetry or a song, a sign or inscription, or a text message sent or received, shown as a speech bubble. They look the same on the page and in every export, and Word files get real styles.</li>
+              <li>Import a Scrivener project: choose File &gt; Import a Manuscript, then the .scrivx file inside your project's .scriv folder. Its Draft comes in as parts and chapters in your binder's order, with scenes joined by scene breaks. Synopses and notes become chapter notes, and each document's status becomes a label.</li>
+              <li>Notes: select some words, right-click and choose Add Note (Ctrl+Shift+M, or Cmd+Shift+M on a Mac), then type your note in the notes bar on the right. The words are highlighted on the page; click the note to go back to them, and the note stays with its words as you write. Each chapter and section has its own notes. Show or hide the notes bar with the button at the top right or View &gt; Show Notes. Notes are never included in your exports.</li>
+              <li>Characters: keep a profile of everyone in your book, in a list under your chapters (click + or choose Book &gt; New Character). Give each character portraits (as many as you like: click, or drag pictures in), a role, age, appearance, personality, background, goals and relationships. Everything is saved as you type.</li>
+              <li>Book series: give a book its series and number in Book Details, and the book switcher (the arrow beside your book's title) shows each series as a submenu, with its books in order. Ebooks carry the series too, so reading apps can shelve the books together.</li>
+              <li>Box sets: Book &gt; Box Set… makes one book of several. Choose a series and its books are ticked in order; each book opens with its title and &quot;Book 2 of …&quot;, and the box set has its own title and cover. Preview it, then export it as you would any book.</li>
+              <li>Dialogue view (View &gt; Dialogue): fades the narration so you can read the dialogue on its own, or only one character's lines.</li>
+              <li>Read Whole Book (View menu): every chapter one after another on one page. Double-click or start typing anywhere to carry on writing there.</li>
+              <li>Writing insights (View &gt; Writing Insights): your pace, when your book will reach its target length, your words over time, and the hours and days you write best.</li>
+              <li>Go To (Chapter &gt; Go To, or Ctrl+G): type a few letters of a chapter's title, a character's name or a note, and press Enter to jump there.</li>
+              <li>Choose several chapters at once with Ctrl-click (Cmd-click on a Mac) or Shift-click, then press Delete, or right-click to delete or label them all together.</li>
+              <li>Safer saving: JustWrite now saves at least every 30 seconds, even while you type without stopping, and makes sure each save is safely on the disk. If daily backups are off, it offers to turn them on once you've written on a few days.</li>
+              <li>Fixed: in a print book, sections such as a dedication, foreword or afterword now start on a right-hand page, as chapters do. A copyright page still goes on the back of the title page. To let a chapter or section start on either page, untick Chapter &gt; Page Layout &gt; Start on a Right-Hand Page.</li>
+              <li>Also fixed: copying or searching the text of an exported PDF lost the joined letters (ff, fi, fl) and some spaces between words. Curly quotes and Greek, Cyrillic, Chinese or Japanese text in RTF files from Word, LibreOffice and Scrivener came in garbled. Word counts no longer count &quot;U.S.A.&quot;, &quot;3.5&quot;, &quot;1,000&quot; or accents typed separately as extra words. Find matches straight and curly quotes with each other.</li>
+            </ul>
             <h4>New in 2.2.4</h4>
             <ul>
               <li>Print books made for KDP and IngramSpark: the interior and cover PDFs are now PDF/X-1a, as IngramSpark asks. A black-and-white interior is in shades of grey, and a colour interior (Export &gt; Print book &gt; Interior) and the cover are in the printer's four inks (CMYK), carefully matched to your colours. Text is solid black, pictures are made 300 ppi with nothing see-through, and there are no colour profiles, links or bookmarks for the printer to object to. If a picture has too little detail to print sharply, JustWrite says so.</li>
@@ -736,7 +779,7 @@ footer { padding: 56px 0 64px; }
         mac.lastChild.textContent = "Download";
         document.getElementById("buy-mac").hidden = false;
         document.getElementById("mac-price-note").hidden = true;
-        document.getElementById("hero-note").textContent = "For Windows and Mac · 14-day free trial · one payment, no subscription";
+        document.getElementById("hero-note").textContent = "For Windows and Mac · 14-day free trial · works offline · pay once · no AI";
       }
 
       if (system === "mac" && d.mac) {
