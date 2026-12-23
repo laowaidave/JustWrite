@@ -110,6 +110,9 @@ section { padding: 88px 0; }
 .feature p { margin: 0; color: var(--muted); font-size: 16px; }
 .feature .new { display: inline-block; vertical-align: middle; margin: -4px 0 0 8px; padding: 3px 9px; border-radius: 999px;
   background: var(--accent-soft); color: var(--accent); font: 700 12px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; }
+.feature .later { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 15px; }
+.feature .later span { display: inline-block; margin-right: 6px; padding: 3px 9px; border-radius: 999px; background: var(--line); color: var(--muted);
+  font: 700 12px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; }
 .group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 56px 0 20px; }
 .group-head.first { margin-top: 0; }
 .group-head span { font: 700 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
@@ -276,7 +279,8 @@ footer { padding: 56px 0 64px; }
         </svg>
         <h2>No AI</h2>
         <p>Every word is yours. JustWrite <strong>never writes, rewrites or suggests</strong> your sentences, never sends
-          your book anywhere, and nothing you write is used to train anything. Made by an independent developer, for writers.</p>
+          your book anywhere, and nothing you write is used to train anything. And when someone asks, your Writing Record
+          shows how you wrote it. Made by an independent developer, for writers.</p>
       </div>
     </div>
   </section>
@@ -292,29 +296,29 @@ footer { padding: 56px 0 64px; }
       <div class="group-head first"><span>Write</span><h3>Words on the page, every day</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>Just you and the page <span class="new">New</span></h3>
-          <p>A calm, clean page and nothing else. Focus mode hides everything but your words, and nine themes, from
-            warm Sepia to true black, suit any time of day.</p>
+          <h3>Write by lamplight <span class="new">New</span></h3>
+          <p>Everything fades but the line you're writing, and a warm glow follows your words across the page. One line,
+            then the next, until the chapter's done.</p>
         </div>
         <div class="feature">
-          <h3>Ready when you are <span class="new">New</span></h3>
-          <p>Click, and you're writing. JustWrite opens in about a second, so the page is waiting the moment an
-            idea arrives.</p>
+          <h3>Just you and the page</h3>
+          <p>Click, and you're writing: JustWrite opens in about a second. Focus mode hides everything but your words,
+            15 themes suit any time of day, and 50 fonts include four that are easier to read with dyslexia.</p>
+        </div>
+        <div class="feature">
+          <h3>Set the scene <span class="new">New</span></h3>
+          <p>Rain on the window, a crackling fire or the sea to write to, and a photo of your favourite place behind the
+            page. Play it anywhere: it all works offline.</p>
         </div>
         <div class="feature">
           <h3>Never stuck for a start</h3>
-          <p>420 story ideas in 16 genres, from fantasy and romance to thrillers, cosy stories and memoir, plus
-            opening lines to get the first words down.</p>
+          <p>500 story ideas in 20 genres, from fantasy and romance to thrillers, gothic tales and memoir, plus
+            twists on favourite tropes and opening lines to get the first words down.</p>
         </div>
         <div class="feature">
-          <h3>Goals that keep you going</h3>
-          <p>Set a daily target in words or minutes, keep your streak alive, and see the day your book will reach
-            its full length at the pace you're going.</p>
-        </div>
-        <div class="feature">
-          <h3>Spelling that knows your story</h3>
-          <p>Spell check in UK and US English, with 14 more languages to add. Tell it your characters' names once,
-            and it stops underlining them.</p>
+          <h3>Goals that keep you going <span class="new">New</span></h3>
+          <p>Set a daily target, keep your streak alive, and see the day your book will reach its full length. Then look
+            back on your whole writing year, and share it in one picture.</p>
         </div>
         <div class="feature">
           <h3>Never lose a word</h3>
@@ -326,17 +330,23 @@ footer { padding: 56px 0 64px; }
       <div class="group-head"><span>Plan and revise</span><h3>Keep your story straight</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>Your whole book at a glance</h3>
-          <p>Every book in one place. Drag chapters into order, mark them draft or finished, and watch your word
-            count grow.</p>
+          <h3>A second pair of eyes <span class="new">New</span></h3>
+          <p>The revision report finds the words you lean on, the phrases you repeat and the sentences that run
+            too long, and takes you straight to each one. Spell check even knows your
+            characters' names. The changes are always yours.</p>
         </div>
         <div class="feature">
-          <h3>Characters <span class="new">New</span></h3>
+          <h3>Hear your words <span class="new">New</span></h3>
+          <p>Let your computer read a chapter aloud, each word lighting up as it's spoken, and catch what your
+            eyes skip. Or read only the dialogue, or one character's lines.</p>
+        </div>
+        <div class="feature">
+          <h3>Characters</h3>
           <p>A profile for everyone in your story, with as many portraits as you like, so eye colour, age and
             backstory stay the same from chapter one to the last.</p>
         </div>
         <div class="feature">
-          <h3>Notes beside the page <span class="new">New</span></h3>
+          <h3>Notes beside the page</h3>
           <p>Highlight a line and pin a note to it. Your notes wait beside the page, follow their words as you
             edit, and never end up in the finished book.</p>
         </div>
@@ -346,43 +356,54 @@ footer { padding: 56px 0 64px; }
             and you can lock the ones you love.</p>
         </div>
         <div class="feature">
-          <h3>Series and box sets <span class="new">New</span></h3>
-          <p>Writing a series? Keep the books in reading order, switch between them in a click, and bundle them
-            into a box set when you're ready.</p>
-        </div>
-        <div class="feature">
-          <h3>Hear every voice</h3>
-          <p>Read your whole book on one page, or only its dialogue, or one character's lines, to check every
-            voice rings true.</p>
+          <h3>Your books, in order</h3>
+          <p>Every book in one place. Drag chapters into order, and keep every series in reading order, so the next one is
+            always a click away.</p>
         </div>
       </div>
 
       <div class="group-head"><span>Publish</span><h3>From manuscript to finished book</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>See it before you publish <span class="new">New</span></h3>
+          <h3>Looks like it belongs on the shelf <span class="new">New</span></h3>
+          <p>Choose from 12 book styles, from Literary and Thriller to Romance and Dark fantasy, and see each one on your
+            own first page. Your fonts, headings and chapter openings are done in one click.</p>
+        </div>
+        <div class="feature">
+          <h3>See it before you publish</h3>
           <p>Leaf through your book as a printed paperback, or as an ebook on a phone or an e-reader, before you
             send a single page anywhere.</p>
         </div>
         <div class="feature">
+          <h3>Catch it before your readers do <span class="new">New</span></h3>
+          <p>One check finds the forgotten note, the empty chapter, the blurry picture and the mistyped ISBN before you
+            upload, and takes you straight to each one.</p>
+        </div>
+        <div class="feature">
           <h3>Ready for print and ebook stores</h3>
-          <p>A paperback interior and wraparound cover built to pass Amazon KDP's and IngramSpark's checks, plus
-            an ebook, a PDF to share, or a Word file for your editor or agent.</p>
+          <p>A paperback interior and wraparound cover built to pass Amazon KDP's and IngramSpark's checks, a large-print
+            edition, an ebook, a PDF to share, or a Word file for your editor or agent.</p>
         </div>
         <div class="feature">
-          <h3>Looks professionally typeset</h3>
-          <p>Elegant drop caps, 20 book fonts (or your own), and your dedication, copyright and About the Author
-            pages, laid out like a traditionally published book.</p>
+          <h3>Fill in the forms in minutes <span class="new">New</span></h3>
+          <p>Your blurb, keywords, page count, spine width and the rest of what the stores ask for, together on one sheet.
+            Copy each into its box and you're done.</p>
         </div>
         <div class="feature">
-          <h3>Letters, poems and footnotes <span class="new">New</span></h3>
-          <p>Set a letter, a poem or a text-message conversation apart from the story, and add footnotes that
-            number themselves. They look right in print and on screen.</p>
+          <h3>A whole series, one look <span class="new">New</span></h3>
+          <p>Export every book in your series at once, all in the same style, so they look like a set on the shelf. Or
+            bundle them into a box set.</p>
         </div>
         <div class="feature">
-          <h3>Maps, pictures and covers</h3>
-          <p>Drop pictures into your chapters, give a map a page of its own (sideways if it's wide), and add your
-            cover and the blurb for the back.</p>
+          <h3>Show it's your own work <span class="new">New</span></h3>
+          <p>When an agent, a publisher or a competition asks, share your Writing Record: the days you wrote and the words
+            each session added.</p>
+          <p class="later"><span>Coming soon</span> A signed record that anyone can check online.</p>
+        </div>
+        <div class="feature">
+          <h3>Every finishing touch</h3>
+          <p>Drop caps, 15 scene-break ornaments, footnotes that number themselves, maps on a page of their own, letters and
+            poems set apart, and ready-made dedication, acknowledgements and Also By pages.</p>
         </div>
         <div class="feature">
           <h3>Advance reader copies</h3>
@@ -419,9 +440,12 @@ footer { padding: 56px 0 64px; }
       </div>
       <div class="tabs" role="tablist" aria-label="Screenshots">
         <button class="tab" role="tab" id="tab-focus" aria-controls="shot-focus">Focus mode</button>
+        <button class="tab" role="tab" id="tab-lamplight" aria-controls="shot-lamplight">Lamplight</button>
         <button class="tab" role="tab" id="tab-dark" aria-controls="shot-dark">Themes</button>
         <button class="tab" role="tab" id="tab-versions" aria-controls="shot-versions">Versions</button>
         <button class="tab" role="tab" id="tab-goals" aria-controls="shot-goals">Writing goals</button>
+        <button class="tab" role="tab" id="tab-year" aria-controls="shot-year">Your writing year</button>
+        <button class="tab" role="tab" id="tab-styles" aria-controls="shot-styles">Book styles</button>
         <button class="tab" role="tab" id="tab-export" aria-controls="shot-export">Export</button>
         <button class="tab" role="tab" id="tab-arc" aria-controls="shot-arc">Reader copies</button>
         <button class="tab" role="tab" id="tab-prompt" aria-controls="shot-prompt">Writing prompts</button>
@@ -434,8 +458,15 @@ footer { padding: 56px 0 64px; }
             alt="Focus mode: only the page, in warm Sepia colours, with the chapter's version and status beside its title">
         </a>
       </figure>
+      <figure class="panel" id="shot-lamplight" role="tabpanel" aria-labelledby="tab-lamplight">
+        <figcaption><h3>Lamplight</h3><p>Only the line you're writing stays lit, with a glow that follows your words. Here in the Candlelight theme.</p></figcaption>
+        <a class="shot" href="screenshots/lamplight.png" style="max-width: 1080px">
+          <img src="screenshots/lamplight.png" width="1280" height="800" loading="lazy" decoding="async"
+            alt="Lamplight focus: a dark page with every line faded but one, and a warm glow under the words being written">
+        </a>
+      </figure>
       <figure class="panel" id="shot-dark" role="tabpanel" aria-labelledby="tab-dark">
-        <figcaption><h3>Nine themes</h3><p>Light, Sepia, Sage, Mist, Rose, High Contrast, Dark, Midnight or Ink: write in the colours that suit you, with pictures right in the chapter.</p></figcaption>
+        <figcaption><h3>15 themes</h3><p>Light, Sepia, Sage, Mist, Rose, Lavender, Seafoam, Newsprint, High Contrast, Dark, Midnight, Ink, Candlelight, Forest or Plum: write in the colours that suit you, with pictures right in the chapter.</p></figcaption>
         <a class="shot" href="screenshots/dark.jpg" style="max-width: 1080px">
           <img src="screenshots/dark.jpg" width="1280" height="800" loading="lazy" decoding="async"
             alt="The Dark theme, with an illustration of the Headless Horseman in the middle of a chapter">
@@ -457,12 +488,27 @@ footer { padding: 56px 0 64px; }
             alt="Writing goals: 360 of 500 words today, a 6-day streak, a chart of the last 14 days, and the book's target length">
         </a>
       </figure>
+      <figure class="panel" id="shot-year" role="tabpanel" aria-labelledby="tab-year">
+        <figcaption><h3>Your writing year</h3><p>Every day you wrote, the darker the more words. One click makes a picture of it to share.</p></figcaption>
+        <a class="shot" href="screenshots/year.png" style="max-width: 1009px">
+          <img src="screenshots/year.png" width="1009" height="401" loading="lazy" decoding="async"
+            alt="Your writing year: a grid with a square for each day, with the year's words, days writing, longest run and busiest month">
+        </a>
+      </figure>
+      <figure class="panel" id="shot-styles" role="tabpanel" aria-labelledby="tab-styles">
+        <figcaption><h3>Book styles</h3><p>12 ready-made looks, each shown on the first page of your own book. Pick one, and change
+          anything you like.</p></figcaption>
+        <a class="shot" href="screenshots/styles.png" style="max-width: 1080px">
+          <img src="screenshots/styles.png" width="1213" height="714" loading="lazy" decoding="async"
+            alt="Book styles: the book's first page in Classic, Literary, Thriller, Romance, Fantasy, Dark fantasy, Cosy, Historical, Children's, Young adult, Non-fiction and Poetry">
+        </a>
+      </figure>
       <figure class="panel" id="shot-export" role="tabpanel" aria-labelledby="tab-export">
         <figcaption><h3>Export</h3><p>A paperback for KDP and IngramSpark, an ebook, a PDF to share or a Word file for
-          your editor, with your cover, title page and contents laid out for you.</p></figcaption>
-        <a class="shot" href="screenshots/export.png" style="max-width: 796px">
-          <img src="screenshots/export.png" width="796" height="732" loading="lazy" decoding="async"
-            alt="Export your book: choices of PDF, print book, Word, EPUB, RTF and plain text, with title, author, cover, page size and font">
+          your editor, with your cover, title page and contents laid out for you, in a style to suit your genre.</p></figcaption>
+        <a class="shot" href="px">
+          <img src="screenshots/export.png" width="795" height="1011" loading="lazy" decoding="async"
+            alt="Export your book: choices of PDF, print book, Word, EPUB, web page, Markdown, RTF and plain text, with title, author, cover, book style, page size, font, headings, first letter and scene breaks">
         </a>
       </figure>
       <figure class="panel" id="shot-arc" role="tabpanel" aria-labelledby="tab-arc">
@@ -474,7 +520,7 @@ footer { padding: 56px 0 64px; }
         </a>
       </figure>
       <figure class="panel" id="shot-prompt" role="tabpanel" aria-labelledby="tab-prompt">
-        <figcaption><h3>Writing prompts</h3><p>Stuck for an idea? A new book can start from one of 420 prompts, and
+        <figcaption><h3>Writing prompts</h3><p>Stuck for an idea? A new book can start from one of 500 prompts, and
           keep it above the page while you write.</p></figcaption>
         <a class="shot" href="screenshots/new-book.png" style="max-width: 632px">
           <img src="screenshots/new-book.png" width="632" height="368" loading="lazy" decoding="async"
@@ -545,8 +591,8 @@ footer { padding: 56px 0 64px; }
         </div>
       </div>
       <!-- release:direct (written by java tools/Release.java manifest) -->
-      <p class="small direct">Or <a id="dl-direct" href="https://github.com/laowaidave/JustWrite/releases/download/v2.3.1/JustWrite-2.3.1-windows-x64-setup.exe">download
-        the Windows installer directly</a><span id="direct-detail"> (JustWrite 2.3.1, released 18 December 2026, 92 MB)</span>.</p>
+      <p class="small direct">Or <a id="dl-direct" href="https://github.com/laowaidave/JustWrite/releases/download/v2.5.0/JustWrite-2.5.0-windows-x64-setup.exe">download
+        the Windows installer directly</a><span id="direct-detail"> (JustWrite 2.5.0, 101 MB)</span>.</p>
       <!-- /release:direct -->
       <div class="help">
         <div>
@@ -563,23 +609,51 @@ footer { padding: 56px 0 64px; }
         </div>
       </div>
       <!-- release:notes (written by java tools/Release.java manifest) -->
-      <div class="whats-new" id="whats-new" data-version="2.3.1">
-        <h3 id="whats-new-title">What's new in 2.3.1</h3>
-        <p class="small"><span id="whats-new-when">Released 18 December 2026</span> · <a id="whats-new-link" href="https://github.com/laowaidave/JustWrite/releases/tag/v2.3.1">JustWrite 2.3.1 on GitHub</a></p>
+      <div class="whats-new" id="whats-new" data-version="2.5.0">
+        <h3 id="whats-new-title">What's new in 2.5.0</h3>
+        <p class="small"><span id="whats-new-when"></span><a id="whats-new-link" href="https://github.com/laowaidave/JustWrite/releases/tag/v2.5.0">JustWrite 2.5.0 on GitHub</a></p>
         <div id="notes">
-          <p>JustWrite 2.3.1 is quicker, with six new themes, 255 new writing prompts, a short tour, character profiles in the sample book and harder-to-strip marks in advance reader copies.</p>
+          <p>JustWrite 2.5.0 makes your book look like the ones on the shelf, with 12 ready-made book styles, checks it before you publish, exports a whole series at once, and gives you a lamp to write by.</p>
           <ul>
-            <li>Faster: JustWrite opens in about a second, around twice as fast as before, and moving between chapters is quicker too.</li>
-            <li>Six new themes: Sage, Mist, Rose, High Contrast, Midnight and Ink (true black, for OLED screens). Click the palette button at the top right to see all nine with a small picture of each, or use View &gt; Theme.</li>
-            <li>420 writing prompts in 16 genres, up from 165. New genres: myths and fairy tales retold, dystopia and climate, adventure, cosy stories, and first lines to start a book with.</li>
-            <li>A short tour: Help &gt; Take the Tour lights up each part of the window in turn and says what it's for, including the useful things tucked away in the menus. It also shows the first time JustWrite opens.</li>
-            <li>Your own genres: type a genre that isn't in the list in Book &gt; Book Details, such as Dark fantasy, and tick the box under it to add it to the list for all your books.</li>
-            <li>The sample book now has character profiles for Ichabod Crane, Katrina, Brom Bones and the rest, to show what a profile can hold. Click a name under the chapters to open one. If you already have the sample book, they're added the next time you open it (Help &gt; Open the Sample Book).</li>
-            <li>Advance reader copies are harder to strip: every copy is now marked in several more hidden ways, and any one of them is enough to tell you whose it was, even if someone removes the notice page, the footer and the file details, or copies the text out. Book &gt; Identify a Reader Copy lists every mark it finds, and tells you if a file has been put together from two readers' copies.</li>
-            <li>Fixes: a very long word or web address no longer hides the rest of its paragraph off the edge of the page. Footnotes in Word files written in Russian, Greek, Polish and other such languages come in correctly. Black prints as solid black in print books, and dark colours are no longer washed out. If your computer's clock is far ahead, JustWrite now says so, rather than treating your licence as unconfirmed. A character profile now shows all of a long answer when you open it, not only the first few lines.</li>
+            <li>Book styles (Book &gt; Book Style): 12 ready-made looks, from Classic and Literary to Thriller, Romance, Fantasy, Cosy, Children's and Poetry. Each sets the font, chapter headings, first letters and scene breaks together, and you see it on the first page of your own book before you choose. They're in the Export window too, and you can still change anything you like.</li>
+            <li>Lamplight focus (View &gt; Lamplight Focus, or Ctrl+Shift+L): everything fades except the line, sentence or paragraph you're writing, and a warm glow follows your words along the line as you type. Your line stays at a steady height, so your eyes never have to chase it. Prefer the steady line without the fading? Turn on View &gt; Typewriter Scrolling (Ctrl+Shift+T).</li>
+            <li>Check Before Publishing (Book menu): one list of what's ready and what to look at before your book goes on sale. It checks your ISBN, cover and blurb, looks for notes left in [square brackets], straight quotes, double spaces and empty chapters, and finds pictures too small to print sharply, spines too thin for a title, and books too short or too long for Amazon KDP. Click a line to go to it. JustWrite can put right the quotes, dashes and spaces for you.</li>
+            <li>Export a Series (Book menu): every book in a series at once, in the formats you choose, all in one matching style.</li>
+            <li>Publishing Sheet (Book menu): everything KDP, IngramSpark and the ebook stores ask you to fill in, from your blurb and keywords to the page count and spine width, each with a Copy button. Save it as a PDF, too.</li>
+            <li>Large print: tick Large print in the Export window to make a large-print PDF, paperback or Word file, with bigger type and wider spacing, easier on tired eyes.</li>
+            <li>Two new export formats: a web page (your whole book in one file that opens in any browser, on any phone) and Markdown, for blogs and note-taking apps.</li>
+            <li>Ambient sound (View &gt; Ambient Sound): rain, a fireside, the sea, wind, a summer night, a stream or soft brown noise to write to, with typewriter keys if you like them. It all works offline.</li>
+            <li>Photo Behind the Page (View menu): put a photo of your own around the page. And you can now make the text on screen up to three times its size.</li>
+            <li>Your Writing Year (View menu): a year of writing at a glance, a square for each day, with your words, your longest run of days and your busiest month. Make a Picture to Share turns it, or the book you're writing, into a picture sized for Instagram.</li>
+            <li>Word files and ebooks now have the same chapter headings as your PDFs, including the short line under the title.</li>
+            <li>Fixed: a long blurb could run off the back cover of a paperback. It now stops at the last line that fits, and JustWrite tells you how much was left off. A title too long for the spine is left off it, rather than squeezed on.</li>
           </ul>
           <details>
             <summary>Earlier updates</summary>
+            <h4>New in 2.4.0</h4>
+            <ul>
+              <li>Writing Record (Book &gt; Writing Record): a PDF that shows how your book was written. It lists the days you wrote, the words each session added, how each chapter grew, and anything pasted in from outside JustWrite, marked as pasted. Share it with an agent, a publisher, a competition or your readers when they ask whether a book is your own work. JustWrite keeps this record from version 2.4.0 on, on your computer only. It notes when you wrote and how much, never your words.</li>
+              <li>Revision Report (Chapter &gt; Revision Report): shows the words you repeat close together, phrases you use more than once, your most used words, filter words such as &quot;she saw&quot; and &quot;he felt&quot;, adverbs, very long sentences, and sentences in a row that start the same way. Click any of them to jump to it on the page. It only points things out: it never changes your words, and it has no AI.</li>
+              <li>Read Aloud (Chapter &gt; Read Aloud, or right-click the page and choose Read Aloud from Here): your computer's own voice reads the chapter to you, lighting up each word as it's spoken, so you hear what your eyes skip. Choose a speed in Chapter &gt; Read Aloud Speed. It works offline. Press Esc, or type, to stop.</li>
+              <li>Scene breaks: choose from 15 dividers in the Export window, from plain asterisks to an ivy leaf, a flourish, stars, a moon, a sword, a heart, waves or a sprig of leaves, with a note of the kinds of book each suits. Lines of *** or # and blank lines between scenes become your divider in every export, so a break at the foot of a printed page isn't lost.</li>
+              <li>Ready-made pages (Chapter &gt; Add a Ready-Made Page): a dedication, epigraph, acknowledgements, About the Author, or an &quot;Also by&quot; page that lists your other books, in series order. Each comes with a little guidance in [square brackets] to replace, and JustWrite reminds you if you export with any left. A dedication or epigraph sits a third of the way down its own page, as in a printed book; Chapter &gt; Page Layout &gt; Lower on the Page does the same for any untitled section.</li>
+              <li>Character names are spelled right: names from your character profiles are no longer underlined as spelling mistakes.</li>
+              <li>50 fonts, up from 20, including popular book fonts such as Crimson Pro, Newsreader, Gentium Book Plus and Bitter. Four are made to be easier to read with dyslexia (Atkinson Hyperlegible, Lexend, Andika and Comic Neue), and they're labelled in the font list. All of them can be used in your exported books.</li>
+              <li>Six new themes: Lavender, Seafoam, Newsprint, Candlelight, Forest and Plum, 15 in all. Click the palette button at the top right to choose one.</li>
+              <li>500 writing prompts in 20 genres, up from 420. New genres: dark fantasy and gothic, tropes with a twist, world-building, and characters first.</li>
+              <li>Fixed: in the Chapter menu, Label and Page Layout could stay greyed out even with a chapter open. They now work whenever a chapter is open, as they always did when you right-click a chapter.</li>
+            </ul>
+            <h4>New in 2.3.1</h4>
+            <ul>
+              <li>Faster: JustWrite opens in about a second, around twice as fast as before, and moving between chapters is quicker too.</li>
+              <li>Six new themes: Sage, Mist, Rose, High Contrast, Midnight and Ink (true black, for OLED screens). Click the palette button at the top right to see all nine with a small picture of each, or use View &gt; Theme.</li>
+              <li>420 writing prompts in 16 genres, up from 165. New genres: myths and fairy tales retold, dystopia and climate, adventure, cosy stories, and first lines to start a book with.</li>
+              <li>A short tour: Help &gt; Take the Tour lights up each part of the window in turn and says what it's for, including the useful things tucked away in the menus. It also shows the first time JustWrite opens.</li>
+              <li>Your own genres: type a genre that isn't in the list in Book &gt; Book Details, such as Dark fantasy, and tick the box under it to add it to the list for all your books.</li>
+              <li>The sample book now has character profiles for Ichabod Crane, Katrina, Brom Bones and the rest, to show what a profile can hold. Click a name under the chapters to open one. If you already have the sample book, they're added the next time you open it (Help &gt; Open the Sample Book).</li>
+              <li>Advance reader copies are harder to strip: every copy is now marked in several more hidden ways, and any one of them is enough to tell you whose it was, even if someone removes the notice page, the footer and the file details, or copies the text out. Book &gt; Identify a Reader Copy lists every mark it finds, and tells you if a file has been put together from two readers' copies.</li>
+              <li>Fixes: a very long word or web address no longer hides the rest of its paragraph off the edge of the page. Footnotes in Word files written in Russian, Greek, Polish and other such languages come in correctly. Black prints as solid black in print books, and dark colours are no longer washed out. If your computer's clock is far ahead, JustWrite now says so, rather than treating your licence as unconfirmed. A character profile now shows all of a long answer when you open it, not only the first few lines.</li>
+            </ul>
             <h4>New in 2.3.0</h4>
             <ul>
               <li>Footnotes and endnotes: choose Format &gt; Insert Footnote (Ctrl+Alt+F, or Cmd+Option+F on a Mac) and type the note. Its number shows in the text; point at it to read the note, or click it to change it. When you export, choose whether the notes go at the foot of the page, at the end of each chapter or at the end of the book. Footnotes in Word, LibreOffice, RTF, Markdown and ebook files now come in when you import them, too.</li>
