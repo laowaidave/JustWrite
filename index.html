@@ -7,7 +7,10 @@
 <meta name="description" content="Write your book and publish it in one app: a print-ready paperback for Amazon KDP and IngramSpark, and an ebook. £29.99 once, no subscription. Works offline. No AI.">
 <meta property="og:title" content="JustWrite – from first draft to published book, in one app">
 <meta property="og:description" content="Write your book and publish it in one app. £29.99 once, no subscription. Works offline. No AI.">
-<meta property="og:image" content="https://laowaidave.github.io/JustWrite/logo.png">
+<meta property="og:image" content="https://laowaidave.github.io/JustWrite/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://laowaidave.github.io/JustWrite/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="logo.png">
@@ -42,6 +45,7 @@ a:hover { color: var(--accent-hover); }
 img { max-width: 100%; height: auto; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.15; margin: 0; }
+h1, h2 { text-wrap: balance; }
 h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -.01em; }
 h2 { font-size: clamp(32px, 4.2vw, 44px); }
 h3 { font-size: 25px; }
@@ -75,6 +79,94 @@ nav .button { min-height: 38px; padding: 8px 16px; font-size: 15px; }
 .hero-text .actions { justify-content: center; }
 .lede { font-size: 20px; color: var(--muted); margin: 22px auto 0; max-width: 34em; }
 .lede strong { color: var(--ink); font-weight: 700; }
+
+/* Films of the app: they play while they're on screen, and each can be paused */
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; }
+.film-button { position: absolute; right: 12px; bottom: 12px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(20, 18, 16, .55); color: #fff; opacity: 0; transition: opacity .2s, background .2s; }
+.film:hover .film-button, .film-button:focus-visible, .film-button.play { opacity: 1; }
+.film-button:hover { background: rgba(20, 18, 16, .8); }
+.film-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.film-button svg { display: block; width: 18px; height: 18px; margin: auto; fill: currentColor; }
+@media (hover: none) { .film-button { opacity: .8; } }
+
+/* Choose where you write: a scene, a page to type on, and the 15 themes */
+.scenes .intro { margin-left: auto; margin-right: auto; text-align: center; }
+.wide { max-width: 1240px; }
+.stage { --p: #1F1A15; --t: #E8DCC8; --m: #9C8E79; --b: #302820; --a: #E6A456; --c: #1A1612;
+  position: relative; height: clamp(520px, 56vw, 680px); border-radius: 16px; overflow: hidden; background: #111 center / cover no-repeat;
+  box-shadow: var(--shadow); color: var(--t); }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s; }
+.stage video.on { opacity: 1; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.paper { position: absolute; left: 50%; top: 9%; bottom: 46px; width: min(620px, 84%); transform: translateX(-50%); overflow: hidden auto; scrollbar-width: none;
+  background: color-mix(in srgb, var(--p) var(--see, 100%), transparent); border-radius: 4px 4px 0 0; box-shadow: 0 10px 50px rgba(0, 0, 0, .45); transition: background-color .6s; cursor: text; }
+.paper::-webkit-scrollbar { display: none; }
+.paper-title { margin: 0; padding: 40px clamp(24px, 7%, 56px) 0; font: 30px/1.2 var(--serif); color: var(--m); transition: color .6s; }
+.sheet { position: relative; padding: 18px 0 120px; }
+.sheet .words { min-height: 9em; padding: 0 clamp(24px, 7%, 56px); outline: 0; font: 26px/1.6 var(--serif); caret-color: var(--a); transition: color .6s;
+  overflow-wrap: break-word; }
+.sheet .words p { margin: 0; }
+.sheet .words.empty p:first-child::before { content: "Your first line\2026"; float: left; height: 0; color: var(--m); pointer-events: none; }
+.veil { position: absolute; left: 0; right: 0; background: var(--p); opacity: 0; pointer-events: none; transition: height .18s ease-out, top .18s ease-out, opacity .4s, background-color .6s; }
+.veil.above { top: 0; }
+.veil.below { bottom: 0; }
+.lamp .veil { opacity: .76; }
+.glow { position: absolute; width: 300px; height: 26px; margin-left: -150px; pointer-events: none; opacity: 0; transition: left .12s linear, top .18s ease-out, opacity .4s;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--a) 75%, transparent), transparent) center 0 / 260px 2px no-repeat,
+    radial-gradient(60px 13px at 50% 1px, color-mix(in srgb, var(--a) 70%, transparent), transparent); }
+.js .lamp .glow { opacity: 1; }
+.stage-foot { position: absolute; left: 0; right: 0; bottom: 0; min-height: 46px; display: flex; align-items: center; gap: 8px 18px; padding: 6px 18px;
+  background: var(--c); color: var(--m); border-top: 1px solid var(--b); font-size: 14px; transition: background-color .6s, color .6s, border-color .6s; }
+.stage-foot .count { color: var(--t); font-weight: 700; white-space: nowrap; }
+.stage-foot .say { flex: 1; }
+.stage-foot a { color: var(--a); font-weight: 700; }
+.stage-foot button { font: 700 13px/1.2 var(--sans); color: var(--t); background: transparent; border: 1px solid var(--b); border-radius: 8px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.stage-foot button:hover { border-color: var(--m); }
+.shelves { display: none; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 0; }
+.js .shelves { display: flex; }
+.shelves button { font: 700 13.5px/1.2 var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.shelves button:hover { color: var(--ink); border-color: var(--muted); }
+.shelves [aria-pressed="true"] { color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.scene-note { text-align: center; margin: 14px auto 0; max-width: 46em; }
+.theme-row .see { display: inline-flex; align-items: center; gap: 10px; }
+.theme-row input[type="range"] { width: 120px; accent-color: var(--accent); }
+.scene-list { display: none; grid-template-columns: repeat(9, 1fr); gap: 12px 10px; margin: 18px 0 0; }
+.js .scene-list { display: grid; }
+.js .scene-list.few { grid-template-columns: repeat(auto-fit, 150px); justify-content: center; }
+.scene-list button[hidden] { display: none; }
+.scene-list button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; font: 13px/1.3 var(--sans); }
+.scene-list img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 8px; margin-bottom: 7px; outline: 2px solid transparent; outline-offset: 2px;
+  transition: transform .2s, outline-color .2s; }
+.scene-list button:hover img { transform: translateY(-2px); }
+.scene-list button:hover, .scene-list [aria-pressed="true"] { color: var(--ink); }
+.scene-list [aria-pressed="true"] img { outline-color: var(--accent); }
+.scene-list button:focus-visible { outline: 0; }
+.scene-list button:focus-visible img { outline-color: var(--ink); }
+.theme-row { display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: 24px; font-size: 15px; color: var(--muted); }
+.js .theme-row { display: flex; }
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.swatches button { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid var(--faint); cursor: pointer; outline: 2px solid transparent; outline-offset: 2px;
+  transition: transform .15s, outline-color .15s; }
+.swatches button:hover { transform: scale(1.12); }
+.swatches [aria-pressed="true"] { outline-color: var(--accent); }
+.swatches button:focus-visible { outline-color: var(--ink); }
+.theme-row b { display: inline-block; min-width: 7.2em; color: var(--ink); }
+.theme-row label { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); cursor: pointer; }
+.theme-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+/* A film and a few words, side by side */
+.row { display: grid; grid-template-columns: 1fr 1.45fr; gap: 56px; align-items: center; }
+.row + .row { margin-top: 88px; }
+.row.flip { grid-template-columns: 1.45fr 1fr; }
+.row.flip .row-text { order: 2; }
+.row-text h2 { font-size: clamp(30px, 3.6vw, 40px); }
+.row-text p { color: var(--muted); font-size: 18px; margin: 16px 0 0; }
+
+/* Things rise gently into place as you reach them */
+.rise { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.rise.in { opacity: 1; transform: none; }
 
 /* Screenshots: the app's own windows, framed */
 .shot { display: block; margin: 0 auto; border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
@@ -193,6 +285,10 @@ footer { padding: 56px 0 64px; }
   .features, .quiet { grid-template-columns: 1fr 1fr; }
   .promise-grid { grid-template-columns: 1fr; }
   .hero { padding: 48px 0 64px; }
+  .scene-list { grid-template-columns: repeat(6, 1fr); }
+  .row, .row.flip { grid-template-columns: 1fr; gap: 26px; }
+  .row.flip .row-text { order: 0; }
+  .row + .row { margin-top: 64px; }
   .hero .shot { margin-top: 40px; }
 }
 @media (max-width: 640px) {
@@ -203,12 +299,21 @@ footer { padding: 56px 0 64px; }
   .card { padding: 26px 22px; }
   .whats-new { padding: 22px 20px 10px; }
   .lede { font-size: 18px; }
+  .js .shelves { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 16px -16px 0; padding: 2px 16px 6px; }
+  .js .scene-list, .js .scene-list.few { display: flex; justify-content: flex-start; overflow-x: auto; margin: 16px -16px 0; padding: 4px 16px 10px; scroll-snap-type: x proximity; }
+  .scene-list button { flex: 0 0 112px; scroll-snap-align: center; }
+  .stage { height: 540px; border-radius: 12px; }
+  .paper { top: 6%; width: 88%; bottom: 74px; }
+  .paper-title { font-size: 26px; padding-top: 28px; }
+  .sheet .words { font-size: 21px; }
+  .stage-foot { min-height: 74px; flex-wrap: wrap; }
+  .stage-foot .say { flex-basis: 60%; }
   .shot { border-radius: 6px; }
   .tab { padding: 8px 14px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .dl, .store-badge { transition: none; }
+  .button, .dl, .store-badge, .scene-list img, .swatches button { transition: none; }
 }
 </style>
 </head>
@@ -219,6 +324,7 @@ footer { padding: 56px 0 64px; }
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.png" alt="" width="34" height="34">JustWrite</a>
     <nav aria-label="Sections">
+      <a href="#scenes">Try it</a>
       <a href="#features">Features</a>
       <a href="#tour">Screenshots</a>
       <a href="#price">Price</a>
@@ -246,12 +352,15 @@ footer { padding: 56px 0 64px; }
           </a>
           <a class="button" href="#price">Buy JustWrite · £29.99</a>
         </div>
-        <p class="small" id="hero-note">For Windows, from the Microsoft Store · 14-day free trial · works offline · pay once · no AI</p>
+        <p class="small" id="hero-note">For Windows, from the Microsoft Store · free to write in, for as long as you like · works offline · pay once · no AI</p>
       </div>
-      <a class="shot" href="screenshots/main.png">
-        <img src="screenshots/main.png" width="1280" height="800"
-          alt="JustWrite with the sample book, The Legend of Sleepy Hollow, open: the chapters and characters on the left, the chapter on a page in the middle, and the daily writing goal filling up on the right">
-      </a>
+      <div class="shot film">
+        <video poster="media/hero.jpg" width="1920" height="1200" muted loop playsinline controls preload="none"
+          aria-label="A film of JustWrite: a chapter being written by lamplight with paper lanterns rising behind the page, then the light theme spreading across the window like ink, and an orchard in blossom">
+          <source src="media/hero.mp4" type="video/mp4">
+          <img src="media/hero.jpg" width="1920" height="1200" alt="JustWrite, with a chapter being written by lamplight and paper lanterns rising behind the page">
+        </video>
+      </div>
     </div>
   </section>
 
@@ -285,6 +394,106 @@ footer { padding: 56px 0 64px; }
     </div>
   </section>
 
+  <section class="alt scenes" id="scenes">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Choose where you write</h2>
+        <p>Twenty-six living scenes, with somewhere for every kind of book, and they answer you: as you near the day's goal,
+          lanterns rise, a dragon comes closer and the ballroom fills. Tell me what you write, click the page and type a line.</p>
+      </div>
+    </div>
+    <div class="wrap wide">
+      <div class="stage lamp" id="stage" style="background-image: url(media/lanterns.jpg)">
+        <div class="paper" id="paper">
+          <p class="paper-title">Chapter One</p>
+          <div class="sheet" id="sheet">
+            <div class="words" id="words"><p>We each wrote one word on our lanterns and let them go. Mine was the only one that came back.</p></div>
+            <div class="veil above" id="veil-above"></div>
+            <div class="veil below" id="veil-below"></div>
+            <div class="glow" id="glow"></div>
+          </div>
+        </div>
+        <div class="stage-foot">
+          <span class="count" id="count">River of Lanterns</span>
+          <span class="say" id="say" aria-live="polite">Click the page and write your own. Nothing you type here leaves your computer.</span>
+          <button type="button" id="copy" hidden>Copy my words</button>
+          <button type="button" id="still" hidden>Pause</button>
+        </div>
+      </div>
+      <div class="shelves" id="shelves" role="group" aria-label="What do you write?"></div>
+      <div class="scene-list" id="scene-list" role="group" aria-label="Scenes"></div>
+      <div class="theme-row">
+        <span>Theme: <b id="theme-name">Candlelight</b></span>
+        <div class="swatches" id="swatches" role="group" aria-label="Themes"></div>
+        <label><input type="checkbox" id="lamp" checked> Lamplight</label>
+        <label class="see">See-through page <input type="range" id="see" min="0" max="45" value="0"></label>
+      </div>
+      <p class="small scene-note">Sleepy Hollow, Rain on the Window, Fireside and Orchard in Spring come free, with six themes. The full
+        version has them all, and you can try any of them on your own page first.</p>
+    </div>
+  </section>
+
+  <section id="films">
+    <div class="wrap wide">
+      <div class="row">
+        <div class="row-text">
+          <h2>Hold your book before it's printed</h2>
+          <p>Put your cover on a paperback or a hardback and turn it round in your hands: front, spine, back and pages.
+            On the days the ending feels a long way off, it's a good thing to look at.</p>
+          <p>Then save a picture for your cover reveal, your posts or your website. No designer, no mock-up site.</p>
+        </div>
+        <div class="shot film">
+          <video poster="media/book.jpg" width="1280" height="800" muted loop playsinline controls preload="none"
+            aria-label="A film of a hardback of The Legend of Sleepy Hollow turning slowly round in front of a lamplit library">
+            <source src="media/book.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="row flip">
+        <div class="row-text">
+          <h2>Turn your own pages</h2>
+          <p>See your manuscript as the paperback your readers will open, with its chapter openings, drop caps and page
+            numbers in place. Take a page by the edge and it lifts, bends and falls.</p>
+        </div>
+        <div class="shot film">
+          <video poster="media/pages.jpg" width="1280" height="800" muted loop playsinline controls preload="none"
+            aria-label="A film of a printed book open at the start of a chapter, its pages turning">
+            <source src="media/pages.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-text">
+          <h2>Type “The End”. Then look up.</h2>
+          <p>Two words you've waited months to write deserve more than a full stop. Type them, and JustWrite shows you the
+            book you've made: its cover, its words, its chapters, and the days and hours you gave it.</p>
+          <p>Save it as a picture, and tell everyone.</p>
+        </div>
+        <div class="shot film">
+          <video poster="media/theend.jpg" width="1280" height="800" muted loop playsinline controls preload="none"
+            aria-label="A film of the last lines of a book being typed, then the finished book turning in front of a sunset, with The End, its words and its chapters">
+            <source src="media/theend.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <div class="row flip">
+        <div class="row-text">
+          <h2>Yours in a minute</h2>
+          <p>The first time you open JustWrite, say what you write and it finds you somewhere to write it. Choose your theme, your
+            font, your daily goal and where your books are kept, and watch each one on a page that writes itself beside you.</p>
+          <p>Already have a book on the go? Drop it on the window. JustWrite splits it into chapters and you carry on from
+            where you were.</p>
+        </div>
+        <div class="shot film">
+          <video poster="media/setup.jpg" width="1600" height="1000" muted loop playsinline controls preload="none"
+            aria-label="A film of JustWrite being set up: themes, fonts and scenes being chosen, each shown at once on a page">
+            <source src="media/setup.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="alt" id="features">
     <div class="wrap">
       <div class="intro">
@@ -296,19 +505,19 @@ footer { padding: 56px 0 64px; }
       <div class="group-head first"><span>Write</span><h3>Words on the page, every day</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>Write by lamplight <span class="new">New</span></h3>
+          <h3>Write by lamplight</h3>
           <p>Everything fades but the line you're writing, and a warm glow follows your words across the page. One line,
             then the next, until the chapter's done.</p>
         </div>
         <div class="feature">
           <h3>Just you and the page</h3>
           <p>Click, and you're writing: JustWrite opens in about a second. Focus mode hides everything but your words,
-            15 themes suit any time of day, and 50 fonts include four that are easier to read with dyslexia.</p>
+            22 themes suit any time of day, and 50 fonts include four that are easier to read with dyslexia.</p>
         </div>
         <div class="feature">
           <h3>Set the scene <span class="new">New</span></h3>
-          <p>Rain on the window, a crackling fire or the sea to write to, and a photo of your favourite place behind the
-            page. Play it anywhere: it all works offline.</p>
+          <p>A starship for your space opera, a detective's office, a ballroom, a coral reef: 26 scenes that move behind your
+            page, with sounds to match. Give each book its own, let a little show through the page, or use your own photo.</p>
         </div>
         <div class="feature">
           <h3>Never stuck for a start</h3>
@@ -316,9 +525,24 @@ footer { padding: 56px 0 64px; }
             twists on favourite tropes and opening lines to get the first words down.</p>
         </div>
         <div class="feature">
-          <h3>Goals that keep you going <span class="new">New</span></h3>
-          <p>Set a daily target, keep your streak alive, and see the day your book will reach its full length. Then look
-            back on your whole writing year, and share it in one picture.</p>
+          <h3>Goals that keep you going</h3>
+          <p>Set a daily target, keep your streak alive, and see the day your book will reach its full length. Reach the
+            day's goal and the scene behind your page celebrates with you.</p>
+        </div>
+        <div class="feature">
+          <h3>Write by candlelight <span class="new">New</span></h3>
+          <p>Light a candle for 10, 25 or 60 minutes and write until it burns down. It's the kindest deadline you'll ever
+            have, and it remembers your best.</p>
+        </div>
+        <div class="feature">
+          <h3>Open a book, open a book <span class="new">New</span></h3>
+          <p>Choose a book and its cover swings open on your page. Pass 10,000 words, or 50,000, and JustWrite stops to say
+            well done.</p>
+        </div>
+        <div class="feature">
+          <h3>No limits on writing</h3>
+          <p>As many books, chapters and words as you like, free, for as long as you like. You only pay when you want to turn
+            them into a finished book.</p>
         </div>
         <div class="feature">
           <h3>Never lose a word</h3>
@@ -330,13 +554,13 @@ footer { padding: 56px 0 64px; }
       <div class="group-head"><span>Plan and revise</span><h3>Keep your story straight</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>A second pair of eyes <span class="new">New</span></h3>
+          <h3>A second pair of eyes</h3>
           <p>The revision report finds the words you lean on, the phrases you repeat and the sentences that run
             too long, and takes you straight to each one. Spell check even knows your
             characters' names. The changes are always yours.</p>
         </div>
         <div class="feature">
-          <h3>Hear your words <span class="new">New</span></h3>
+          <h3>Hear your words</h3>
           <p>Let your computer read a chapter aloud, each word lighting up as it's spoken, and catch what your
             eyes skip. Or read only the dialogue, or one character's lines.</p>
         </div>
@@ -365,17 +589,17 @@ footer { padding: 56px 0 64px; }
       <div class="group-head"><span>Publish</span><h3>From manuscript to finished book</h3></div>
       <div class="features">
         <div class="feature">
-          <h3>Looks like it belongs on the shelf <span class="new">New</span></h3>
+          <h3>Looks like it belongs on the shelf</h3>
           <p>Choose from 12 book styles, from Literary and Thriller to Romance and Dark fantasy, and see each one on your
             own first page. Your fonts, headings and chapter openings are done in one click.</p>
         </div>
         <div class="feature">
-          <h3>See it before you publish</h3>
-          <p>Leaf through your book as a printed paperback, or as an ebook on a phone or an e-reader, before you
-            send a single page anywhere.</p>
+          <h3>See it before you publish <span class="new">New</span></h3>
+          <p>Leaf through your paperback page by page, turn it round in 3D, or read it as an ebook on a phone or an
+            e-reader, before you send it anywhere.</p>
         </div>
         <div class="feature">
-          <h3>Catch it before your readers do <span class="new">New</span></h3>
+          <h3>Catch it before your readers do</h3>
           <p>One check finds the forgotten note, the empty chapter, the blurry picture and the mistyped ISBN before you
             upload, and takes you straight to each one.</p>
         </div>
@@ -385,17 +609,17 @@ footer { padding: 56px 0 64px; }
             edition, an ebook, a PDF to share, or a Word file for your editor or agent.</p>
         </div>
         <div class="feature">
-          <h3>Fill in the forms in minutes <span class="new">New</span></h3>
+          <h3>Fill in the forms in minutes</h3>
           <p>Your blurb, keywords, page count, spine width and the rest of what the stores ask for, together on one sheet.
             Copy each into its box and you're done.</p>
         </div>
         <div class="feature">
-          <h3>A whole series, one look <span class="new">New</span></h3>
+          <h3>A whole series, one look</h3>
           <p>Export every book in your series at once, all in the same style, so they look like a set on the shelf. Or
             bundle them into a box set.</p>
         </div>
         <div class="feature">
-          <h3>Show it's your own work <span class="new">New</span></h3>
+          <h3>Show it's your own work</h3>
           <p>When an agent, a publisher or a competition asks, share your Writing Record: the days you wrote and the words
             each session added.</p>
           <p class="later"><span>Coming soon</span> A signed record that anyone can check online.</p>
@@ -415,8 +639,8 @@ footer { padding: 56px 0 64px; }
       <div class="quiet">
         <div>
           <h3>Bring your book with you</h3>
-          <p>Already writing? Bring your manuscript in from Scrivener or Word, or even a PDF or scanned pages, and
-            pick up where you left off.</p>
+          <p>Already writing? Drop your manuscript on the window, from Scrivener or Word, or even a PDF or scanned pages,
+            and pick up where you left off.</p>
         </div>
         <div>
           <h3>Shown round on day one</h3>
@@ -439,6 +663,7 @@ footer { padding: 56px 0 64px; }
         <p>These are real screenshots of JustWrite, with the sample book that comes with it.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Screenshots">
+        <button class="tab" role="tab" id="tab-scenes" aria-controls="shot-scenes">Living scenes</button>
         <button class="tab" role="tab" id="tab-focus" aria-controls="shot-focus">Focus mode</button>
         <button class="tab" role="tab" id="tab-lamplight" aria-controls="shot-lamplight">Lamplight</button>
         <button class="tab" role="tab" id="tab-dark" aria-controls="shot-dark">Themes</button>
@@ -451,6 +676,14 @@ footer { padding: 56px 0 64px; }
         <button class="tab" role="tab" id="tab-prompt" aria-controls="shot-prompt">Writing prompts</button>
       </div>
 
+      <figure class="panel" id="shot-scenes" role="tabpanel" aria-labelledby="tab-scenes">
+        <figcaption><h3>Living scenes</h3><p>Say what you write, and JustWrite shows you the places that suit it. Give one to all your books,
+          or keep it just for this one.</p></figcaption>
+        <a class="shot" href="screenshots/scenes.jpg" style="max-width: 900px">
+          <img src="screenshots/scenes.jpg" width="1132" height="877" loading="lazy" decoding="async"
+            alt="The gallery of living scenes: a dragon flying past a castle at sunset, with smaller pictures of the other scenes for fantasy">
+        </a>
+      </figure>
       <figure class="panel" id="shot-focus" role="tabpanel" aria-labelledby="tab-focus">
         <figcaption><h3>Focus mode</h3><p>One key and everything but the page disappears. Here in the Sepia theme.</p></figcaption>
         <a class="shot" href="screenshots/focus.png" style="max-width: 1080px">
@@ -466,7 +699,7 @@ footer { padding: 56px 0 64px; }
         </a>
       </figure>
       <figure class="panel" id="shot-dark" role="tabpanel" aria-labelledby="tab-dark">
-        <figcaption><h3>15 themes</h3><p>Light, Sepia, Sage, Mist, Rose, Lavender, Seafoam, Newsprint, High Contrast, Dark, Midnight, Ink, Candlelight, Forest or Plum: write in the colours that suit you, with pictures right in the chapter.</p></figcaption>
+        <figcaption><h3>22 themes</h3><p>From Light, Sepia and Rose to Midnight, Candlelight, Noir and Neon: write in the colours that suit you and your story, with pictures right in the chapter.</p></figcaption>
         <a class="shot" href="screenshots/dark.jpg" style="max-width: 1080px">
           <img src="screenshots/dark.jpg" width="1280" height="800" loading="lazy" decoding="async"
             alt="The Dark theme, with an illustration of the Headless Horseman in the middle of a chapter">
@@ -506,7 +739,7 @@ footer { padding: 56px 0 64px; }
       <figure class="panel" id="shot-export" role="tabpanel" aria-labelledby="tab-export">
         <figcaption><h3>Export</h3><p>A paperback for KDP and IngramSpark, an ebook, a PDF to share or a Word file for
           your editor, with your cover, title page and contents laid out for you, in a style to suit your genre.</p></figcaption>
-        <a class="shot" href="px">
+        <a class="shot" href="screenshots/export.png" style="max-width: 795px">
           <img src="screenshots/export.png" width="795" height="1011" loading="lazy" decoding="async"
             alt="Export your book: choices of PDF, print book, Word, EPUB, web page, Markdown, RTF and plain text, with title, author, cover, book style, page size, font, headings, first letter and scene breaks">
         </a>
@@ -515,7 +748,7 @@ footer { padding: 56px 0 64px; }
         <figcaption><h3>Advance reader copies</h3><p>Paste your early readers' email addresses and get a personal,
           invisibly marked copy for each of them.</p></figcaption>
         <a class="shot" href="screenshots/reader-copies.png" style="max-width: 698px">
-          <img src="screenshots/reader-copies.png" width="698" height="567" loading="lazy" decoding="async"
+          <img src="screenshots/reader-copies.png" width="698" height="585" loading="lazy" decoding="async"
             alt="Advance reader copies: four readers' email addresses, EPUB or PDF, and a Make 4 Copies button">
         </a>
       </figure>
@@ -533,17 +766,21 @@ footer { padding: 56px 0 64px; }
   <section class="alt" id="price">
     <div class="wrap">
       <div class="intro">
-        <h2>One payment. Every JustWrite 2 update.</h2>
-        <p>No subscription, no monthly fee, no AI add-on to pay for. Buy it once and it's yours.</p>
+        <h2>Free to write. One payment to publish.</h2>
+        <p>Write your whole book for nothing. When it's ready for readers, pay once: no subscription, no monthly fee, no AI
+          add-on.</p>
       </div>
       <div class="pricing">
         <div class="card main">
-          <h3>JustWrite for Windows</h3>
+          <h3>The full version, for Windows</h3>
           <div class="price">£29.99<small>once</small></div>
           <ul>
+            <li>Turn your book into a print-ready paperback and cover, an ebook, a PDF or a Word file</li>
+            <li>12 book styles, box sets, whole series and copies for early readers</li>
+            <li>The Writing Record, to show how you wrote it</li>
+            <li>All 26 living scenes and all 22 themes</li>
             <li>Every JustWrite 2 update included</li>
-            <li>For one person on Windows</li>
-            <li>Move your licence when you change computers</li>
+            <li>For one person on Windows; move it when you change computers</li>
             <li>Works offline: the licence only needs the internet once every 60 days</li>
             <li>Payment, VAT and your licence key handled by Polar</li>
           </ul>
@@ -554,14 +791,19 @@ footer { padding: 56px 0 64px; }
           <p class="small" id="mac-price-note">The Mac version is coming soon.</p>
         </div>
         <div class="card">
-          <h3>Try it first</h3>
-          <div class="price">Free<small>for 14 days</small></div>
-          <p>Write a book of your own with up to five chapters and try everything except exporting. The sample book,
-            <em>The Legend of Sleepy Hollow</em>, is there to play with.</p>
-          <p>When you buy, type your licence key into JustWrite and carry on where you left off. If the trial ends
-            first, JustWrite is read-only until you do: your books stay safe, and you can still read them.</p>
+          <h3>Free</h3>
+          <div class="price">£0<small>for as long as you like</small></div>
+          <ul>
+            <li>As many books, chapters and words as you want</li>
+            <li>Goals, sprints, notes, characters, versions, spell check and the revision report</li>
+            <li>Bring in a book from Word, Scrivener, PDF or EPUB</li>
+            <li>See your book in print and in 3D before you buy</li>
+            <li>Four living scenes and six themes</li>
+          </ul>
+          <p>There are no days to run out and nothing locks. Your chapters are ordinary files on your computer, so your words are
+            always yours, whether you buy or not.</p>
           <div class="actions" style="margin-top: 26px">
-            <a class="button" href="https://apps.microsoft.com/detail/9P7S8F6VGNXC?mode=direct">Get the free trial</a>
+            <a class="button" href="https://apps.microsoft.com/detail/9P7S8F6VGNXC?mode=direct">Start writing, free</a>
           </div>
         </div>
       </div>
@@ -573,7 +815,7 @@ footer { padding: 56px 0 64px; }
       <div class="intro" style="margin-bottom: 26px">
         <h2>Get JustWrite</h2>
       </div>
-      <p id="version">Free to try for 14 days, then one licence key unlocks it.</p>
+      <p id="version">Free to write in for as long as you like. One licence key unlocks everything else.</p>
       <div class="downloads">
         <a class="dl" id="dl-windows" href="https://apps.microsoft.com/detail/9P7S8F6VGNXC?mode=direct">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.1 10.4 4v7.1H3V5.1Zm0 13.8 7.4 1.1v-7H3v5.9Zm8.3 1.2L21 21.5v-8.4h-9.7v7Zm0-16.2v7.2H21V2.5l-9.7 1.4Z"/></svg>
@@ -591,8 +833,8 @@ footer { padding: 56px 0 64px; }
         </div>
       </div>
       <!-- release:direct (written by java tools/Release.java manifest) -->
-      <p class="small direct">Or <a id="dl-direct" href="https://github.com/laowaidave/JustWrite/releases/download/v2.5.0/JustWrite-2.5.0-windows-x64-setup.exe">download
-        the Windows installer directly</a><span id="direct-detail"> (JustWrite 2.5.0, 101 MB)</span>.</p>
+      <p class="small direct">Or <a id="dl-direct" href="https://github.com/laowaidave/JustWrite/releases/download/v2.6.0/JustWrite-2.6.0-windows-x64-setup.exe">download
+        the Windows installer directly</a><span id="direct-detail"> (JustWrite 2.6.0, 102 MB)</span>.</p>
       <!-- /release:direct -->
       <div class="help">
         <div>
@@ -609,27 +851,43 @@ footer { padding: 56px 0 64px; }
         </div>
       </div>
       <!-- release:notes (written by java tools/Release.java manifest) -->
-      <div class="whats-new" id="whats-new" data-version="2.5.0">
-        <h3 id="whats-new-title">What's new in 2.5.0</h3>
-        <p class="small"><span id="whats-new-when"></span><a id="whats-new-link" href="https://github.com/laowaidave/JustWrite/releases/tag/v2.5.0">JustWrite 2.5.0 on GitHub</a></p>
+      <div class="whats-new" id="whats-new" data-version="2.6.0">
+        <h3 id="whats-new-title">What's new in 2.6.0</h3>
+        <p class="small"><span id="whats-new-when"></span><a id="whats-new-link" href="https://github.com/laowaidave/JustWrite/releases/tag/v2.6.0">JustWrite 2.6.0 on GitHub</a></p>
         <div id="notes">
-          <p>JustWrite 2.5.0 makes your book look like the ones on the shelf, with 12 ready-made book styles, checks it before you publish, exports a whole series at once, and gives you a lamp to write by.</p>
+          <p>JustWrite 2.6.0 is free to write in, for as long as you like, and gives you somewhere to write: 26 living scenes, one for every kind of book, that move behind your page and answer as you write. See your book in 3D, write by candlelight, and find out what happens when you type &quot;The End&quot;.</p>
           <ul>
-            <li>Book styles (Book &gt; Book Style): 12 ready-made looks, from Classic and Literary to Thriller, Romance, Fantasy, Cosy, Children's and Poetry. Each sets the font, chapter headings, first letters and scene breaks together, and you see it on the first page of your own book before you choose. They're in the Export window too, and you can still change anything you like.</li>
-            <li>Lamplight focus (View &gt; Lamplight Focus, or Ctrl+Shift+L): everything fades except the line, sentence or paragraph you're writing, and a warm glow follows your words along the line as you type. Your line stays at a steady height, so your eyes never have to chase it. Prefer the steady line without the fading? Turn on View &gt; Typewriter Scrolling (Ctrl+Shift+T).</li>
-            <li>Check Before Publishing (Book menu): one list of what's ready and what to look at before your book goes on sale. It checks your ISBN, cover and blurb, looks for notes left in [square brackets], straight quotes, double spaces and empty chapters, and finds pictures too small to print sharply, spines too thin for a title, and books too short or too long for Amazon KDP. Click a line to go to it. JustWrite can put right the quotes, dashes and spaces for you.</li>
-            <li>Export a Series (Book menu): every book in a series at once, in the formats you choose, all in one matching style.</li>
-            <li>Publishing Sheet (Book menu): everything KDP, IngramSpark and the ebook stores ask you to fill in, from your blurb and keywords to the page count and spine width, each with a Copy button. Save it as a PDF, too.</li>
-            <li>Large print: tick Large print in the Export window to make a large-print PDF, paperback or Word file, with bigger type and wider spacing, easier on tired eyes.</li>
-            <li>Two new export formats: a web page (your whole book in one file that opens in any browser, on any phone) and Markdown, for blogs and note-taking apps.</li>
-            <li>Ambient sound (View &gt; Ambient Sound): rain, a fireside, the sea, wind, a summer night, a stream or soft brown noise to write to, with typewriter keys if you like them. It all works offline.</li>
-            <li>Photo Behind the Page (View menu): put a photo of your own around the page. And you can now make the text on screen up to three times its size.</li>
-            <li>Your Writing Year (View menu): a year of writing at a glance, a square for each day, with your words, your longest run of days and your busiest month. Make a Picture to Share turns it, or the book you're writing, into a picture sized for Instagram.</li>
-            <li>Word files and ebooks now have the same chapter headings as your PDFs, including the short line under the title.</li>
-            <li>Fixed: a long blurb could run off the back cover of a paperback. It now stops at the last line that fits, and JustWrite tells you how much was left off. A title too long for the spine is left off it, rather than squeezed on.</li>
+            <li>Free to write, for ever: as many books, chapters and words as you like, with no days to run out. The full version turns them into a finished book (exporting, box sets, reader copies and the Writing Record) and adds every scene and theme. If you already have a licence, you have it all, and nothing changes for you.</li>
+            <li>Living Scenes (View &gt; Living Scene &gt; See Every Scene, or the picture button at the top right): 26 places to write in front of, from a dragon's kingdom, a starship and a detective's office to a ballroom, a coral reef, a sunny kitchen and a moonlit sea. Choose what you write, and JustWrite shows you the ones that suit it. They follow your writing: as you near the day's goal, lanterns rise, clues are joined up and the dragon comes closer, and there's something to see when you get there. It all works offline.</li>
+            <li>See-Through Page (View &gt; Living Scene): let a little of the scene show through the page, as much or as little as you like. The words stay easy to read.</li>
+            <li>A look for each book (View &gt; Living Scene): tick Just for This Book, and your thriller can have rain and neon while your romance has rooftops at dusk.</li>
+            <li>Seven new themes to go with them: Honey, Regency, Ember, Cosmos, Neon, Noir and Lagoon, 22 in all.</li>
+            <li>Writing Sprint (View menu): light a candle for 10, 15, 25, 45 or 60 minutes and write until it burns down. JustWrite counts your words and remembers your best.</li>
+            <li>The End: type &quot;The End&quot; on the last line of your book and see what you've made, with its cover, its words and the days you gave it, and a picture to share. It's in the Book menu too.</li>
+            <li>Your Book in 3D (Book menu): your cover on a paperback or hardback that looks real, with its spine, its back cover and its pages. Drag it to turn it, stand it in front of any scene, and save a picture the right shape for a post, a story or your website.</li>
+            <li>Make It Yours (Help menu): say what you write, then choose your scene, theme, font, text size, sounds and daily goal in one place, and see each one on a page that types itself beside you. New writers see it the first time they open JustWrite, and choose where their books are kept.</li>
+            <li>Drop a book on the window to bring it in: Word, PDF, EPUB, Scrivener, RTF, Markdown or plain text. JustWrite splits it into chapters, and your original isn't changed.</li>
+            <li>Little pleasures: a book's cover swings open when you choose it, pages in Book &gt; Preview Book lift, bend and fall, a new theme spreads across the window like ink, and passing 10,000 words, or 50,000, is marked as it should be.</li>
+            <li>Fixed: moving your books to another drive no longer leaves half a book behind if a file is in use.</li>
+            <li>Prefer things still? View &gt; Animations turns all the movement off, and JustWrite starts with it off if your computer is set to show fewer animations.</li>
           </ul>
           <details>
             <summary>Earlier updates</summary>
+            <h4>New in 2.5.0</h4>
+            <ul>
+              <li>Book styles (Book &gt; Book Style): 12 ready-made looks, from Classic and Literary to Thriller, Romance, Fantasy, Cosy, Children's and Poetry. Each sets the font, chapter headings, first letters and scene breaks together, and you see it on the first page of your own book before you choose. They're in the Export window too, and you can still change anything you like.</li>
+              <li>Lamplight focus (View &gt; Lamplight Focus, or Ctrl+Shift+L): everything fades except the line, sentence or paragraph you're writing, and a warm glow follows your words along the line as you type. Your line stays at a steady height, so your eyes never have to chase it. Prefer the steady line without the fading? Turn on View &gt; Typewriter Scrolling (Ctrl+Shift+T).</li>
+              <li>Check Before Publishing (Book menu): one list of what's ready and what to look at before your book goes on sale. It checks your ISBN, cover and blurb, looks for notes left in [square brackets], straight quotes, double spaces and empty chapters, and finds pictures too small to print sharply, spines too thin for a title, and books too short or too long for Amazon KDP. Click a line to go to it. JustWrite can put right the quotes, dashes and spaces for you.</li>
+              <li>Export a Series (Book menu): every book in a series at once, in the formats you choose, all in one matching style.</li>
+              <li>Publishing Sheet (Book menu): everything KDP, IngramSpark and the ebook stores ask you to fill in, from your blurb and keywords to the page count and spine width, each with a Copy button. Save it as a PDF, too.</li>
+              <li>Large print: tick Large print in the Export window to make a large-print PDF, paperback or Word file, with bigger type and wider spacing, easier on tired eyes.</li>
+              <li>Two new export formats: a web page (your whole book in one file that opens in any browser, on any phone) and Markdown, for blogs and note-taking apps.</li>
+              <li>Ambient sound (View &gt; Ambient Sound): rain, a fireside, the sea, wind, a summer night, a stream or soft brown noise to write to, with typewriter keys if you like them. It all works offline.</li>
+              <li>Photo Behind the Page (View menu): put a photo of your own around the page. And you can now make the text on screen up to three times its size.</li>
+              <li>Your Writing Year (View menu): a year of writing at a glance, a square for each day, with your words, your longest run of days and your busiest month. Make a Picture to Share turns it, or the book you're writing, into a picture sized for Instagram.</li>
+              <li>Word files and ebooks now have the same chapter headings as your PDFs, including the short line under the title.</li>
+              <li>Fixed: a long blurb could run off the back cover of a paperback. It now stops at the last line that fits, and JustWrite tells you how much was left off. A title too long for the spine is left off it, rather than squeezed on.</li>
+            </ul>
             <h4>New in 2.4.0</h4>
             <ul>
               <li>Writing Record (Book &gt; Writing Record): a PDF that shows how your book was written. It lists the days you wrote, the words each session added, how each chapter grew, and anything pasted in from outside JustWrite, marked as pasted. Share it with an agent, a publisher, a competition or your readers when they ask whether a book is your own work. JustWrite keeps this record from version 2.4.0 on, on your computer only. It notes when you wrote and how much, never your words.</li>
@@ -689,9 +947,8 @@ footer { padding: 56px 0 64px; }
             </ul>
             <h4>New in 2.2.2</h4>
             <ul>
-              <li>JustWrite can now be installed from the Microsoft Store, which keeps it up to date. It's the same JustWrite, with the same free trial, and the same licence key unlocks it.</li>
+              <li>JustWrite can now be installed from the Microsoft Store, which keeps it up to date. It's the same JustWrite, and the same licence key unlocks it.</li>
               <li>Help &gt; Privacy Policy says exactly what JustWrite sends over the internet (very little) and what it never sends (your writing).</li>
-              <li>The trial now says before it ends, not only after, that JustWrite becomes read-only until you enter a licence key. Your books are always safe and readable.</li>
             </ul>
             <h4>New in 2.2.1</h4>
             <ul>
@@ -706,7 +963,7 @@ footer { padding: 56px 0 64px; }
               <li>Curly quotes as you type, in your book's language (“English”, « français », „Deutsch“). Two hyphens make a dash and three full stops an ellipsis. Format &gt; Fix Quotes and Dashes does the same for what you've already written. Both can be turned off in the Format menu.</li>
               <li>Daily backups (File &gt; Backups): JustWrite copies all your books into a folder you choose, such as a memory stick or Dropbox, and keeps the last 14. Help &gt; Restore from Backup brings a book back, beside your others.</li>
               <li>Writing on two computers through Dropbox or OneDrive? JustWrite now notices when a chapter has been changed on the other one and shows the new text, instead of saving over it. If you've changed it on both, you choose which to keep, and the other is kept as a version.</li>
-              <li>The free trial is now 14 days with up to 5 chapters, and a licence keeps working for 60 days without an internet connection.</li>
+              <li>A licence now keeps working for 60 days without an internet connection.</li>
               <li>Help &gt; Report a Problem saves a report to attach to an email (it never includes your writing), and Help &gt; What's New shows these notes again.</li>
               <li>Also fixed: Version History's colour key overlapped its checkbox, and the Export window cut off the descriptions on its format buttons.</li>
             </ul>
@@ -737,6 +994,387 @@ footer { padding: 56px 0 64px; }
 </footer>
 
 <script>
+// Films play while they're on screen. Each has a button to pause it, and none starts by itself if the reader's
+// computer is set to show less movement.
+var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function () {
+  document.documentElement.classList.add("js");
+  var icons = { pause: "M6 4h4v16H6zM14 4h4v16h-4z", play: "M7 4l13 8-13 8z" };
+  Array.prototype.forEach.call(document.querySelectorAll(".film video"), function (v) {
+    if (!window.IntersectionObserver) return; // left with the browser's own controls
+    var paused = still, seen = false;
+    v.controls = false;
+    v.muted = true;
+    var b = v.parentNode.appendChild(document.createElement("button"));
+    b.type = "button";
+    function show() {
+      b.className = "film-button" + (paused ? " play" : "");
+      b.setAttribute("aria-label", paused ? "Play the film" : "Pause the film");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (paused ? icons.play : icons.pause) + '"/></svg>';
+    }
+    function go() {
+      if (paused || !seen) { v.pause(); return; }
+      var p = v.play();
+      if (p) p.catch(function (e) { if (e.name === "NotAllowedError") { paused = true; show(); } });
+    }
+    b.addEventListener("click", function () { paused = !paused; show(); go(); });
+    show();
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }, { threshold: 0.2 }).observe(v);
+  });
+
+  if (!still && window.IntersectionObserver) {
+    var rises = new IntersectionObserver(function (all) {
+      all.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); rises.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".row > *, .feature, .quiet > div"), function (x) {
+      if (x.getBoundingClientRect().top > innerHeight) { x.classList.add("rise"); rises.observe(x); }
+    });
+  }
+})();
+
+// Choose where you write: a page to type on, by lamplight, in front of a scene from JustWrite.
+(function () {
+  function id(x) { return document.getElementById(x); }
+  var SCENES = [
+    ["lanterns", "River of Lanterns", "candlelight", "We each wrote one word on our lanterns and let them go. Mine was the only one that came back."],
+    ["rain", "Rain on the Window", "midnight", "By midnight the whole city had blurred, and she could almost believe that one of those lights was still his."],
+    ["fireside", "Fireside", "candlelight", "There were three rules in my grandmother’s house, and the fire had heard me break two of them."],
+    ["library", "The Reading Room", "sepia", "The book was not in the catalogue. It was, however, looking at her."],
+    ["sea", "Moonlit Sea", "midnight", "The lighthouse had been dark for nine years on the night it called our boat by name."],
+    ["hollow", "Sleepy Hollow", "ink", "Nobody would say what had become of the last schoolmaster, only that his horse had come home without him."],
+    ["snow", "First Snow", "mist", "By morning there was a single line of footprints in the snow, leading away from a door locked on the inside."],
+    ["aurora", "Northern Lights", "forest", "On the night the sky turned green, every dog in the village lay down and listened."],
+    ["autumn", "Autumn Wood", "sepia", "My father taught me the names of the trees. It was years before I learned that they had names for us."],
+    ["blossom", "Orchard in Spring", "rose", "She came home in the spring, when the orchard forgave everyone."],
+    ["dragon", "Dragon Country", "ember", "The last dragon in the kingdom had asked, very politely, for a lawyer."],
+    ["starship", "Among the Stars", "cosmos", "The message had taken three hundred years to arrive, and it was for me."],
+    ["office", "The Night Office", "noir", "She paid in cash, she gave a false name, and she was the dead man’s wife."],
+    ["house", "The House on the Hill", "ink", "There were four of us in the photograph, and only three of us in the house."],
+    ["rooftops", "Rooftops at Dusk", "rose", "He had booked the table for two, eleven months ago, before he knew her name."],
+    ["ballroom", "The Ballroom", "regency", "Lady Harrow danced with everyone that night but the man she had come to rob."],
+    ["neon", "Neon City", "neon", "In this city you could buy any memory you liked, except your own."],
+    ["tower", "The Wizard’s Tower", "plum", "The third rule was never to light the blue candle, and nobody knew the first two."],
+    ["train", "The Night Train", "candlelight", "Five people boarded the sleeper at Vienna, and six of them were in the dining car."],
+    ["caravan", "The Lost City", "honey", "The map showed a city where the desert was, and a warning in my own hand."],
+    ["campfire", "Under the Stars", "ember", "The sheriff rode in at noon, looked at the town, and rode straight out again."],
+    ["paper", "Paper Sky", "lavender", "Pip’s balloon could go anywhere at all, as long as somebody sneezed."],
+    ["reef", "The Coral Reef", "lagoon", "Everybody on the reef knew about the door. Nobody had thought to knock."],
+    ["kitchen", "The Sunny Kitchen", "honey", "Every recipe in this book begins the same way: open the window."],
+    ["garden", "The Still Garden", "seafoam", "Still water. The old koi rises for no one."],
+    ["summit", "Above the Clouds", "mist", "You do not climb a mountain. You take one more step than you wanted to."]
+  ];
+  // What people write, and where they might like to write it
+  var SHELVES = [
+    ["Fantasy", "dragon tower lanterns hollow aurora"],
+    ["Romance", "rooftops blossom ballroom lanterns sea"],
+    ["Crime & mystery", "office train rain library house"],
+    ["Thriller", "train neon office rain"],
+    ["Horror", "house hollow train"],
+    ["Science fiction", "starship neon aurora"],
+    ["Historical", "ballroom caravan library train"],
+    ["Children’s", "paper reef dragon tower"],
+    ["Young adult", "lanterns tower neon rooftops"],
+    ["Adventure", "caravan reef sea dragon summit"],
+    ["Western", "campfire caravan fireside"],
+    ["Literary", "library autumn rain fireside"],
+    ["Poetry", "garden sea autumn blossom snow"],
+    ["Memoir", "fireside library blossom train"],
+    ["Humour", "paper kitchen campfire"],
+    ["Travel", "caravan train aurora summit sea"],
+    ["Cookery & home", "kitchen garden blossom"],
+    ["Wellbeing", "garden summit blossom lanterns"],
+    ["Non-fiction", "library summit rain"]
+  ];
+  // JustWrite's own themes: page, text, faded text, lines, accent, bars
+  var THEMES = [
+    ["light", "Light", "#FFFEFB", "#2B2825", "#7D776F", "#E3DED6", "#B85C38", "#F7F5F1"],
+    ["sepia", "Sepia", "#F8F1E3", "#3B3026", "#806F5B", "#DCCFB7", "#A6532E", "#F0E8D8"],
+    ["dark", "Dark", "#212428", "#DCD8D0", "#8E8A83", "#2F3237", "#E0875B", "#1C1E22"],
+    ["sage", "Sage", "#FCFDFA", "#262B26", "#636D63", "#D9E0D6", "#4E7D5B", "#F1F4EF"],
+    ["mist", "Mist", "#FDFEFF", "#22272E", "#636C78", "#DADFE6", "#3D6FB0", "#F3F5F8"],
+    ["rose", "Rose", "#FFFBFA", "#2E2527", "#756467", "#E6D9D9", "#B0485F", "#F8F1F0"],
+    ["contrast", "High Contrast", "#FFFFFF", "#000000", "#333333", "#6B6B6B", "#0B57D0", "#FFFFFF"],
+    ["midnight", "Midnight", "#1A2130", "#D5DCE8", "#8892A6", "#283245", "#7AA7F0", "#151B27"],
+    ["ink", "Ink", "#0A0A0A", "#D9D9D6", "#8A8A86", "#222222", "#C9A86A", "#050505"],
+    ["lavender", "Lavender", "#FDFCFF", "#29252F", "#655E70", "#DDD8E5", "#7651A8", "#F5F3F9"],
+    ["seafoam", "Seafoam", "#FBFEFD", "#1F2A28", "#566763", "#D3E2DE", "#1F7A72", "#EFF6F4"],
+    ["newsprint", "Newsprint", "#F4F2EE", "#1C1C1C", "#5A5854", "#D3D0CA", "#B0262A", "#EBE9E4"],
+    ["candlelight", "Candlelight", "#1F1A15", "#E8DCC8", "#9C8E79", "#302820", "#E6A456", "#1A1612"],
+    ["forest", "Forest", "#17211B", "#D6E2D9", "#86998C", "#243329", "#7FC48F", "#131C17"],
+    ["plum", "Plum", "#211827", "#E6DCEB", "#9A8CA3", "#31263A", "#D08BE0", "#1B1420"],
+    ["honey", "Honey", "#FFFDF5", "#2E2818", "#71664A", "#E5DABC", "#935C08", "#F9F3E1"],
+    ["regency", "Regency", "#FEFCF7", "#23262E", "#626978", "#D6DCE4", "#86651B", "#F1F4F7"],
+    ["ember", "Ember", "#1F1513", "#EADBD4", "#A08A82", "#352420", "#F0754E", "#1A110F"],
+    ["cosmos", "Cosmos", "#121428", "#DCDFF5", "#8C90B5", "#23264A", "#939EFF", "#0E1021"],
+    ["neon", "Neon", "#14121D", "#E9E4F2", "#9890AB", "#2A2539", "#FF6BAE", "#100E18"],
+    ["noir", "Noir", "#191A1A", "#D8D8D4", "#8D8E8A", "#2A2C2B", "#E8625F", "#141515"],
+    ["lagoon", "Lagoon", "#0E2428", "#D5E8E8", "#7F9FA1", "#1B383D", "#58CFC2", "#0A1D21"]
+  ];
+  var stage = id("stage"), paper = id("paper"), sheet = id("sheet"), words = id("words"), glow = id("glow");
+  if (!stage || !words.getBoundingClientRect) return;
+  var scene = null, video = null, seen = false, hold = still, ownTheme = false, mine = false, cheered = false;
+  var typing = 0, text = null;
+
+  var ASK = (window.matchMedia && matchMedia("(hover: none)").matches ? "Tap" : "Click")
+    + " the page and write your own. Nothing you type here leaves your " + (/Android|iPhone|iPad/.test(navigator.userAgent) ? "phone." : "computer.");
+  id("say").textContent = ASK;
+
+  // ---- the themes
+  function theme(t) {
+    var names = ["--p", "--t", "--m", "--b", "--a", "--c"];
+    names.forEach(function (n, i) { stage.style.setProperty(n, t[i + 2]); });
+    id("theme-name").textContent = t[1];
+    THEMES.forEach(function (x) { x.button.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+  }
+  THEMES.forEach(function (t) {
+    var b = t.button = id("swatches").appendChild(document.createElement("button"));
+    b.type = "button";
+    b.title = t[1];
+    b.setAttribute("aria-label", t[1]);
+    b.style.background = "linear-gradient(135deg, " + t[2] + " 50%, " + t[6] + " 50%)";
+    b.addEventListener("click", function () { ownTheme = true; theme(t); });
+  });
+
+  // ---- the scenes
+  function playing() {
+    if (video) {
+      if (seen && !hold) {
+        var p = video.play();
+        if (p) p.catch(function () { /* its still picture shows */ });
+      } else {
+        video.pause();
+      }
+    }
+  }
+  function choose(s) {
+    if (s === scene) return;
+    scene = s;
+    SCENES.forEach(function (x) { x.button.setAttribute("aria-pressed", x === s ? "true" : "false"); });
+    var old = Array.prototype.slice.call(stage.querySelectorAll("video"));
+    var v = document.createElement("video");
+    v.muted = v.loop = v.playsInline = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("aria-hidden", "true");
+    v.tabIndex = -1;
+    v.poster = "media/" + s[0] + ".jpg";
+    v.src = "media/" + s[0] + ".mp4";
+    stage.insertBefore(v, paper);
+    video = v;
+    var still = new Image();
+    still.onload = still.onerror = function () {
+      v.classList.add("on");
+      setTimeout(function () { old.forEach(function (o) { o.pause(); o.remove(); }); }, 950);
+    };
+    still.src = v.poster;
+    playing();
+    if (!ownTheme) theme(THEMES.filter(function (t) { return t[0] === s[2]; })[0]);
+    if (!mine) demo(); else count();
+  }
+  SCENES.forEach(function (s) {
+    var b = s.button = id("scene-list").appendChild(document.createElement("button"));
+    var i = b.appendChild(document.createElement("img"));
+    b.type = "button";
+    i.src = "media/scenes/" + s[0] + ".jpg";
+    i.alt = "";
+    i.width = 320;
+    i.height = 200;
+    i.loading = "lazy";
+    b.appendChild(document.createTextNode(s[1]));
+    b.addEventListener("click", function () { choose(s); });
+  });
+  function shelf(s, first) {
+    SHELVES.forEach(function (x) { x.button.setAttribute("aria-pressed", x === s ? "true" : "false"); });
+    var kinds = s[1] ? s[1].split(" ") : null, list = id("scene-list");
+    (kinds ? kinds.map(function (k) { return SCENES.filter(function (x) { return x[0] === k; })[0]; }) : SCENES).forEach(function (x) { list.appendChild(x.button); });
+    SCENES.forEach(function (x) { x.button.hidden = !!kinds && kinds.indexOf(x[0]) < 0; });
+    list.classList.toggle("few", !!kinds);
+    list.scrollLeft = 0;
+    if (kinds && !first) choose(SCENES.filter(function (x) { return x[0] === kinds[0]; })[0]);
+  }
+  SHELVES.unshift(["Everything", ""]);
+  SHELVES.forEach(function (s) {
+    var b = s.button = id("shelves").appendChild(document.createElement("button"));
+    b.type = "button";
+    b.textContent = s[0];
+    b.addEventListener("click", function () { shelf(s); });
+  });
+  shelf(SHELVES[0], true);
+  id("see").addEventListener("input", function () { stage.style.setProperty("--see", 100 - this.value + "%"); });
+  var pause = id("still");
+  pause.hidden = false;
+  function pauseText() { pause.textContent = hold ? "Play" : "Pause"; pause.setAttribute("aria-label", (hold ? "Play" : "Pause") + " the scene"); }
+  pause.addEventListener("click", function () { hold = !hold; pauseText(); playing(); });
+  pauseText();
+
+  // ---- the lamp: it follows the caret, or the words as they type themselves
+  function caret() {
+    var r, node, at;
+    if (mine) {
+      var sel = getSelection();
+      if (!sel.rangeCount || !words.contains(sel.focusNode)) return null;
+      node = sel.focusNode;
+      at = sel.focusOffset;
+    } else {
+      node = text;
+      at = text ? text.length : 0;
+    }
+    if (!node) return null;
+    if (node.nodeType === 3 && node.length) {
+      // The letter beside the caret says which line it's on, even where the caret by itself has no size.
+      r = document.createRange();
+      var back = at > 0 && node.data.charAt(at - 1) !== "\n";
+      r.setStart(node, back ? at - 1 : at);
+      r.setEnd(node, back ? at : Math.min(node.length, at + 1));
+      var all = r.getClientRects();
+      var b = all.length ? all[all.length - 1] : r.getBoundingClientRect();
+      return { x: back ? b.right : b.left, top: b.top, bottom: b.bottom };
+    }
+    var e = node.nodeType === 1 ? node.childNodes[Math.min(at, node.childNodes.length - 1)] || node : node.parentNode;
+    if (e.nodeType !== 1) e = e.parentNode;
+    if (e.nodeName === "BR") e = e.parentNode;
+    var c = e.getBoundingClientRect();
+    var line = parseFloat(getComputedStyle(words).lineHeight);
+    var left = e === words ? parseFloat(getComputedStyle(words).paddingLeft) : 0;
+    return { x: c.left + left, top: c.top, bottom: c.top + line };
+  }
+  function lamp() {
+    var c = caret();
+    if (!c) return;
+    var s = sheet.getBoundingClientRect();
+    var line = parseFloat(getComputedStyle(words).lineHeight);
+    var middle = (c.top + c.bottom) / 2 - s.top;
+    id("veil-above").style.height = Math.max(0, middle - line / 2) + "px";
+    id("veil-below").style.top = middle + line / 2 + "px";
+    glow.style.top = middle + line / 2 - 2 + "px";
+    glow.style.left = c.x - s.left + "px";
+  }
+  id("lamp").addEventListener("change", function () { stage.classList.toggle("lamp", this.checked); lamp(); });
+  addEventListener("resize", lamp);
+  document.addEventListener("selectionchange", function () { if (mine) lamp(); });
+
+  // ---- a line that types itself, until the page is yours
+  function demo() {
+    clearTimeout(typing);
+    var line = scene[3], at = 0;
+    words.innerHTML = "<p></p>";
+    text = words.firstChild.appendChild(document.createTextNode(still ? line : ""));
+    id("count").textContent = scene[1];
+    lamp();
+    if (still) return;
+    (function next() {
+      if (mine) return;
+      if (seen) {
+        text.data = line.slice(0, ++at);
+        lamp();
+      }
+      var c = line.charAt(at - 1);
+      if (at < line.length) typing = setTimeout(next, !seen ? 400 : c === "." ? 420 : c === "," ? 240 : 38 + Math.random() * 46);
+    })();
+  }
+  function count() {
+    var t = words.innerText.replace(/\u00a0/g, " ").trim();
+    var n = t ? t.split(/\s+/).length : 0;
+    words.classList.toggle("empty", !t && words.childNodes.length < 2);
+    id("count").textContent = n + (n === 1 ? " word" : " words");
+    id("copy").hidden = n < 5;
+    var say = id("say");
+    if (n >= 25 && !cheered) {
+      cheered = true;
+      say.innerHTML = "That’s how books begin. <a href=\"#download\">Keep going, free for 14 days</a>";
+      sparks();
+    } else if (!cheered) {
+      say.textContent = n === 0 ? "One line is enough to start." : n < 12 ? "Go on. What happened next?" : "Keep going: something happens at 25.";
+    }
+    return t;
+  }
+  words.setAttribute("contenteditable", "true");
+  words.setAttribute("role", "textbox");
+  words.setAttribute("aria-multiline", "true");
+  words.setAttribute("aria-label", "A page to try: type a line of your own");
+  words.spellcheck = false;
+  try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) { /* the browser's own way will do */ }
+  words.addEventListener("focus", function () {
+    if (mine) return;
+    mine = true;
+    clearTimeout(typing);
+    words.innerHTML = "<p><br></p>";
+    var r = document.createRange();
+    r.setStart(words.firstChild, 0);
+    r.collapse(true);
+    getSelection().removeAllRanges();
+    getSelection().addRange(r);
+    count();
+    lamp();
+  });
+  words.addEventListener("input", function () {
+    if (!words.firstChild) words.innerHTML = "<p><br></p>";
+    count();
+    lamp();
+  });
+  words.addEventListener("paste", function (e) {
+    e.preventDefault();
+    document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
+  });
+  words.addEventListener("drop", function (e) { e.preventDefault(); });
+  words.addEventListener("blur", function () {
+    if (words.innerText.trim()) return;
+    mine = false;
+    words.classList.remove("empty");
+    id("say").textContent = ASK;
+    id("copy").hidden = true;
+    demo();
+  });
+  paper.addEventListener("mousedown", function (e) {
+    if (!words.contains(e.target)) { e.preventDefault(); words.focus(); }
+  });
+  id("copy").addEventListener("click", function () {
+    var b = this;
+    navigator.clipboard.writeText(words.innerText.replace(/\n{2,}/g, "\n").trim()).then(function () {
+      b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy my words"; }, 1600);
+    }, function () { b.textContent = "Select and press Ctrl+C"; });
+  });
+
+  // ---- a few gold sparks, as in JustWrite when you reach the day's goal
+  function sparks() {
+    if (still) return;
+    var c = stage.appendChild(document.createElement("canvas")), g = c.getContext("2d");
+    var w = c.width = stage.clientWidth, h = c.height = stage.clientHeight, all = [], began = performance.now();
+    for (var i = 0; i < 90; i++) {
+      all.push({ x: w * (0.5 + (Math.random() - 0.5) * 0.5), y: h - 46, u: (Math.random() - 0.5) * 220, v: -(260 + Math.random() * 420), r: 1 + Math.random() * 2.4,
+        d: Math.random() * 0.5, s: 1.4 + Math.random() * 1.3 });
+    }
+    requestAnimationFrame(function draw(now) {
+      var t = (now - began) / 1000;
+      g.clearRect(0, 0, w, h);
+      g.globalCompositeOperation = "lighter";
+      all.forEach(function (p) {
+        var a = t - p.d;
+        if (a < 0 || a > p.s) return;
+        var fade = 1 - a / p.s, x = p.x + p.u * a, y = p.y + p.v * a + 190 * a * a;
+        var glow = g.createRadialGradient(x, y, 0, x, y, p.r * 5);
+        glow.addColorStop(0, "rgba(255, 226, 150, " + 0.95 * fade + ")");
+        glow.addColorStop(0.25, "rgba(245, 176, 70, " + 0.55 * fade + ")");
+        glow.addColorStop(1, "rgba(230, 140, 40, 0)");
+        g.fillStyle = glow;
+        g.fillRect(x - p.r * 5, y - p.r * 5, p.r * 10, p.r * 10);
+      });
+      if (t < 3.4) requestAnimationFrame(draw); else c.remove();
+    });
+  }
+
+  choose(SCENES[0]);
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; playing(); }, { threshold: 0.15 }).observe(stage);
+  } else {
+    seen = true;
+    playing();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lamp);
+})();
+
 // Screenshots: one at a time, chosen with the tabs (without JavaScript they're all shown, one after another).
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
@@ -853,7 +1491,7 @@ footer { padding: 56px 0 64px; }
         mac.lastChild.textContent = "Download";
         document.getElementById("buy-mac").hidden = false;
         document.getElementById("mac-price-note").hidden = true;
-        document.getElementById("hero-note").textContent = "For Windows and Mac · 14-day free trial · works offline · pay once · no AI";
+        document.getElementById("hero-note").textContent = "For Windows and Mac · free to write in, for as long as you like · works offline · pay once · no AI";
       }
 
       if (system === "mac" && d.mac) {
